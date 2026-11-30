@@ -240,7 +240,7 @@
     <string name="no_proxies_found_in_clipboard">クリップボード内にプロキシが見つかりませんでした</string>
     <string name="deduplication">重複排除</string>
     <string name="donate">寄付</string>
-    <string name="donate_info">ネコは可愛いですが、ミクにもお小遣いをください</string>
+    <string name="donate_info">開発の継続を応援していただけると幸いです。</string>
     <string name="ignore_battery_optimizations">電池の最適化を無視</string>
     <string name="ignore_battery_optimizations_sum">一部の制限を解除します</string>
     <string name="plugin">プラグイン</string>
@@ -673,9 +673,9 @@
     <string name="hide_weather_city">都市名を隠す</string>
     <string name="hide_weather_city_summary">天気情報で都市の位置を隠す</string>
     <string name="traffic_title">トラフィック</string>
-    <string name="tools_summary">ミクからのマジックボックス・アシスタンス。</string>
-    <string name="logcat_summary">今日のミクの日記。</string>
-    <string name="about_summary">このアプリの秘密。</string>
+    <string name="tools_summary">ネットワーク診断・補助ツール。</string>
+    <string name="logcat_summary">実行ログとデバッグ記録。</string>
+    <string name="about_summary">アプリ情報とライセンス。</string>
     <string name="st_status_testing">テスト中...</string>
     <string name="st_status_waiting">待機中...</string>
     <string name="st_status_running">実行中...</string>
@@ -708,7 +708,7 @@
     <string name="update_not_available_message">最新バージョン (%1$s) を使用しています。</string>
     <string name="action_ok">OK</string>
     <string name="check_update_failed">更新の確認に失敗しました: %1$s</string>
-    <string name="update_summary">「マスター、MikuBoxをアップデートしよう！」</string>
+    <string name="update_summary">KITA BOX の最新バージョンを確認。</string>
     <string name="create_shortcut_summary">ホーム画面にショートカットを追加します。</string>
     <string name="move_summary">整理するために別のグループへ移動します。</string>
     <string name="title_show_welcome_anim">ハートのアニメーション</string>
@@ -783,59 +783,62 @@
     <string name="hostchecker_success">成功 (200 OK)</string>
     <string name="hostchecker_complete">チェック完了</string>
 
-    <string name="uwu_miku_ui">"ミクのクローゼット"</string>
-    <string name="uwu_miku_ui_summary">"ミクをもっと可愛く着せ替えよう！"</string>
+    <string name="uwu_miku_ui">外観とテーマ</string>
+    <string name="uwu_miku_ui_summary">KITA BOX の配色やレイアウトを整えます。</string>
     <string name="uwu_name_title">アプリ名</string>
     <string name="uwu_version_name_title">バージョン名</string>
     <string name="uwu_version_code_title">バージョンコード</string>
     <string name="uwu_package_name_title">パッケージ名</string>
     <string name="uwu_mikubox_author_title">作者</string>
     <string name="uwu_build_date_title">ビルド日時</string>
-    <string name="uwu_about_miku_title">初音ミクとは？</string>
-    <string name="uwu_about_miku_summary">初音ミクは、クリプトン・フューチャー・メディアが発売したバーチャル・シンガーで、コードネームはCV01です。ターコイズブルーの長いツインテールと透明感のある歌声が特徴で、16歳の少女であり世界的に有名なバーチャルアイドルです。音楽、コンサート、アニメなどで活躍しており、ファンから深く愛されています。</string>
+    <string name="uwu_about_miku_title">北信介について</string>
+    <string name="uwu_about_miku_summary">稲荷崎高校バレーボール部主将、背番号1。派手な才能よりも日々の積み重ねを重んじ、「ちゃんと」を貫く実直な姿勢でチームを支える。深緑・生成り・稲穂の金色を基調とした本テーマは、その静かで揺るぎない佇まいから着想を得ています。</string>
     <string name="uwu_about_version_title">アプリについて</string>
-    <string name="uwu_about_version_summary">アプリの詳細を知るには、ここか矢印アイコンをタップしてね。</string>
-    <string name="uwu_banner_title">マスター</string>
-    <string name="uwu_banner_title_custom">やっほー、%1$s</string>
-    <string name="uwu_banner_settings_summary">"設定メニューへようこそ。\n必要なオプションを\n選んでくださいね。"</string>
-    <string name="uwu_banner_summary">"一緒に歌おう！"</string>
-    <string name="uwu_banner_summary_1">いい天気だね。</string>
-    <string name="uwu_banner_summary_2">素敵な一日を。</string>
-    <string name="uwu_banner_summary_3">"頑張ろう！"</string>
-    <string name="uwu_banner_summary_4">何か探してる？</string>
-    <string name="uwu_banner_summary_5">"今日に集中しよう！"</string>
-    <string name="uwu_banner_summary_6">良い一日を！</string>
-    <string name="uwu_banner_summary_7">おかえりなさい。</string>
-    <string name="uwu_banner_summary_8">心を開いて…！</string>
-    <string name="uwu_banner_summary_9">限界を…超えて！</string>
-    <string name="uwu_banner_summary_10">何してるの？</string>
+    <string name="uwu_about_version_summary">アプリの詳細を確認するには、ここか矢印アイコンをタップしてください。</string>
+    <string name="uwu_banner_title">北信介</string>
+    <string name="uwu_banner_title_custom">%1$s</string>
+    <string name="uwu_banner_settings_summary">"設定を整えて、
+日々の通信を
+穏やかに保つ。"</string>
+    <string name="uwu_banner_summary">日々、丁寧に。</string>
+    <string name="uwu_banner_summary_1">いつも通り、淡々とやんねん。</string>
+    <string name="uwu_banner_summary_2">今日やるべきこと、ちゃんとやろか。</string>
+    <string name="uwu_banner_summary_3">喝采はいらん。ちゃんとやんねん。</string>
+    <string name="uwu_banner_summary_4">毎日の習慣が一番大事やで。</string>
+    <string name="uwu_banner_summary_5">まずは今日の一歩からやな。</string>
+    <string name="uwu_banner_summary_6">反復、継続、丁寧。</string>
+    <string name="uwu_banner_summary_7">おかえり。今日もご苦労さん。</string>
+    <string name="uwu_banner_summary_8">細かいとこほど、手を抜かんことや。</string>
+    <string name="uwu_banner_summary_9">焦らんでええ。着実にいこか。</string>
+    <string name="uwu_banner_summary_10">今日の分は、ちゃんとやり切ったか？</string>
     <string name="uwu_general_settings_title">一般設定</string>
-    <string name="uwu_maintainer_title">このアプリはメンテナンス中です</string>
-    <string name="uwu_maintainer_summary">HatsuneMikuUwU Development</string>
-    <string name="uwu_splash_title">"HatsuneMikuUwU Developmentにより\n❤️を込めて作られました"</string>
+    <string name="uwu_maintainer_title">メンテナンス</string>
+    <string name="uwu_maintainer_summary">zhuangyuan</string>
+    <string name="uwu_splash_title">"日々、丁寧に。
+by zhuangyuan"</string>
     <string name="uwu_splash_summary">バージョン %1$s (%2$d)</string>
     <string name="uwu_theme_settings_title">テーマ設定</string>
-    <string name="uwu_theme_settings_summary">アクセントカラーを自分で選んでね</string>
-    <string name="uwu_banner_settings_title">こんにちは…</string>
+    <string name="uwu_theme_settings_summary">お好みのアクセントカラーを選択します</string>
+    <string name="uwu_banner_settings_title">設定</string>
     <string name="uwu_banner_theme_title">ルック＆フィール</string>
     <string name="uwu_banner_theme_summary">アプリのテーマと色を変更します</string>
 
-    <string name="uwu_miku_gender_title">性別 </string>
-    <string name="uwu_miku_gender_summary">女性</string>
-    <string name="uwu_miku_birthday_title">誕生日 </string>
-    <string name="uwu_miku_birthday_summary">8月31日</string>
-    <string name="uwu_miku_age_title">年齢 </string>
-    <string name="uwu_miku_age_summary">16歳</string>
-    <string name="uwu_miku_voice_title">音声 </string>
-    <string name="uwu_miku_voice_summary">藤田 咲</string>
-    <string name="uwu_miku_weight_title">体重 </string>
-    <string name="uwu_miku_weight_summary">42 kg</string>
-    <string name="uwu_miku_height_title">身長 </string>
-    <string name="uwu_miku_height_summary">158 cm</string>
+    <string name="uwu_miku_gender_title">性別</string>
+    <string name="uwu_miku_gender_summary">男性</string>
+    <string name="uwu_miku_birthday_title">誕生日</string>
+    <string name="uwu_miku_birthday_summary">7月5日</string>
+    <string name="uwu_miku_age_title">背番号</string>
+    <string name="uwu_miku_age_summary">#1（稲荷崎高校主将）</string>
+    <string name="uwu_miku_voice_title">声優</string>
+    <string name="uwu_miku_voice_summary">野島 健児</string>
+    <string name="uwu_miku_weight_title">体重</string>
+    <string name="uwu_miku_weight_summary">67.5 kg</string>
+    <string name="uwu_miku_height_title">身長</string>
+    <string name="uwu_miku_height_summary">175.2 cm</string>
 
     <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">MikuBox</string>
-    <string name="uwu_hatsune">初音</string>
+    <string name="uwu_mikubox">KITA BOX</string>
+    <string name="uwu_hatsune">北信介</string>
     <string name="uwu_hsskyboy">NPCN</string>
     <string name="uwu_big_thanks">本当にありがとう</string>
 
@@ -843,14 +846,14 @@
     <string name="uwu_next">次へ</string>
     <string name="uwu_start">開始</string>
     <string name="uwu_welcome_title">ようこそ</string>
-    <string name="uwu_welcome_summary_1">"MikuBoxへ、
-Android用のsing-boxクライアントです。"</string>
-    <string name="uwu_welcome_summary_2">UwU DevelopmentによるミクUIスタイルのAndroid用sing-boxクライアント。</string>
-    <string name="uwu_welcome_summary_3">心を込めて、KotlinとJavaコードなどで作られました。</string>
+    <string name="uwu_welcome_summary_1">"KITA BOX へようこそ。
+Android 向けの静謐な sing-box クライアントです。"</string>
+    <string name="uwu_welcome_summary_2">北信介モチーフのミニマルな外観を備えた sing-box クライアント。</string>
+    <string name="uwu_welcome_summary_3">日々、丁寧に。毎日の通信を静かに支えます。</string>
 
-    <string name="uwu_greeting_morning">おはようございます…</string>
-    <string name="uwu_greeting_afternoon">こんにちは…</string>
-    <string name="uwu_greeting_evening">こんばんは…</string>
-    <string name="uwu_greeting_night">おやすみなさい…</string>
-    <string name="uwu_greeting_late_night">"そろそろ寝る時間だよ…"</string>
+    <string name="uwu_greeting_morning">おはよう。今日もいつも通りいこか。</string>
+    <string name="uwu_greeting_afternoon">こんにちは。着実に進めよな。</string>
+    <string name="uwu_greeting_evening">こんばんは。今日の分、きっちり締めよか。</string>
+    <string name="uwu_greeting_night">夜更けやな。今日も一日お疲れさん。</string>
+    <string name="uwu_greeting_late_night">夜遅いな。無理せんと、ちゃんと寝ときや。</string>
 </resources>
