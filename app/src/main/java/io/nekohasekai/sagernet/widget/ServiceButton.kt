@@ -1,25 +1,24 @@
 package io.nekohasekai.sagernet.widget
 
+import android.animation.ObjectAnimator
+import android.animation.ValueAnimator
 import android.content.Context
-import android.graphics.drawable.Drawable
 import android.os.Build
 import android.util.AttributeSet
 import android.view.PointerIcon
 import android.view.View
-import androidx.annotation.DrawableRes
+import android.view.animation.DecelerateInterpolator
+import android.view.animation.LinearInterpolator
 import androidx.appcompat.widget.TooltipCompat
 import androidx.dynamicanimation.animation.DynamicAnimation
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
-import androidx.vectordrawable.graphics.drawable.Animatable2Compat
-import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.progressindicator.BaseProgressIndicator
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.bg.BaseService
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import java.util.*
 
 class ServiceButton @JvmOverloads constructor(
     context: Context,
@@ -28,59 +27,23 @@ class ServiceButton @JvmOverloads constructor(
 ) :
     FloatingActionButton(context, attrs, defStyleAttr), DynamicAnimation.OnAnimationEndListener {
 
-    private val callback = object : Animatable2Compat.AnimationCallback() {
-        override fun onAnimationEnd(drawable: Drawable) {
-            super.onAnimationEnd(drawable)
-            var next = animationQueue.peek() ?: return
-            if (next.icon.current == drawable) {
-                animationQueue.pop()
-                next = animationQueue.peek() ?: return
-            }
-            next.start()
-        }
-    }
-
-    private inner class AnimatedState(
-        @DrawableRes resId: Int,
-        private val onStart: BaseProgressIndicator<*>.() -> Unit = { hideProgress() }
-    ) {
-        val icon: AnimatedVectorDrawableCompat =
-            AnimatedVectorDrawableCompat.create(context, resId)!!.apply {
-                registerAnimationCallback(this@ServiceButton.callback)
-            }
-
-        fun start() {
-            setImageDrawable(icon)
-            icon.start()
-            progress.onStart()
-        }
-
-        fun stop() = icon.stop()
-    }
-
-    private val iconStopped by lazy { AnimatedState(R.drawable.ic_service_stopped) }
-    private val iconConnecting by lazy {
-        AnimatedState(R.drawable.ic_service_connecting) {
-            hideProgress()
-            delayedAnimation = (context as LifecycleOwner).lifecycleScope.launchWhenStarted {
-                delay(context.resources.getInteger(android.R.integer.config_mediumAnimTime) + 1000L)
-                isIndeterminate = true
-                show()
-            }
-        }
-    }
-    private val iconConnected by lazy {
-        AnimatedState(R.drawable.ic_service_connected) {
-            delayedAnimation?.cancel()
-            setProgressCompat(1, true)
-        }
-    }
-    private val iconStopping by lazy { AnimatedState(R.drawable.ic_service_stopping) }
-    private val animationQueue = ArrayDeque<AnimatedState>()
-
     private var checked = false
+    private var shouldSpin = false
     private var delayedAnimation: Job? = null
     private lateinit var progress: BaseProgressIndicator<*>
+
+    private var spinAnimator: ObjectAnimator? = null
+    private var stopCoastAnimator: ObjectAnimator? = null
+    private var liftAnimator: ObjectAnimator? = null
+    private var progressLiftAnimator: ObjectAnimator? = null
+
+    private val liftOffsetPx: Float
+        get() = -7f * resources.displayMetrics.density
+
+    init {
+        setImageResource(R.drawable.ic_service_volleyball)
+    }
+
     fun initProgress(progress: BaseProgressIndicator<*>) {
         this.progress = progress
         progress.progressDrawable?.addSpringAnimationEndListener(this)
@@ -90,12 +53,12 @@ class ServiceButton @JvmOverloads constructor(
         animation: DynamicAnimation<out DynamicAnimation<*>>?, canceled: Boolean, value: Float,
         velocity: Float
     ) {
-        if (!canceled) progress.hide()
+        if (!canceled && ::progress.isInitialized) progress.hide()
     }
 
     private fun hideProgress() {
         delayedAnimation?.cancel()
-        progress.hide()
+        if (::progress.isInitialized) progress.hide()
     }
 
     override fun onCreateDrawableState(extraSpace: Int): IntArray {
@@ -107,14 +70,115 @@ class ServiceButton @JvmOverloads constructor(
         return drawableState
     }
 
-    fun changeState(state: BaseService.State, previousState: BaseService.State, animate: Boolean) {
-        when (state) {
-            BaseService.State.Connecting -> changeState(iconConnecting, animate)
-            BaseService.State.Connected -> changeState(iconConnected, animate)
-            BaseService.State.Stopping -> {
-                changeState(iconStopping, animate && previousState == BaseService.State.Connected)
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (shouldSpin) {
+            startSpinning()
+        }
+    }
+
+    override fun onDetachedFromWindow() {
+        spinAnimator?.cancel()
+        spinAnimator = null
+        stopCoastAnimator?.cancel()
+        stopCoastAnimator = null
+        liftAnimator?.cancel()
+        liftAnimator = null
+        progressLiftAnimator?.cancel()
+        progressLiftAnimator = null
+        super.onDetachedFromWindow()
+    }
+
+    private fun animateLift(lifted: Boolean, animate: Boolean) {
+        val targetY = if (lifted) liftOffsetPx else 0f
+        liftAnimator?.cancel()
+        progressLiftAnimator?.cancel()
+        if (!animate) {
+            translationY = targetY
+            if (::progress.isInitialized) progress.translationY = targetY
+            return
+        }
+        liftAnimator = ObjectAnimator.ofFloat(this, View.TRANSLATION_Y, translationY, targetY).apply {
+            duration = 300L
+            interpolator = DecelerateInterpolator()
+            start()
+        }
+        if (::progress.isInitialized) {
+            progressLiftAnimator = ObjectAnimator.ofFloat(
+                progress, View.TRANSLATION_Y, progress.translationY, targetY
+            ).apply {
+                duration = 300L
+                interpolator = DecelerateInterpolator()
+                start()
             }
-            else -> changeState(iconStopped, animate)
+        }
+    }
+
+    private fun startSpinning() {
+        stopCoastAnimator?.cancel()
+        stopCoastAnimator = null
+        if (spinAnimator?.isRunning == true) return
+        val startAngle = ((rotation % 360f) + 360f) % 360f
+        spinAnimator = ObjectAnimator.ofFloat(this, View.ROTATION, startAngle, startAngle + 360f).apply {
+            duration = 4200L
+            repeatCount = ValueAnimator.INFINITE
+            repeatMode = ValueAnimator.RESTART
+            interpolator = LinearInterpolator()
+            start()
+        }
+    }
+
+    private fun stopSpinning(animate: Boolean) {
+        val wasSpinning = spinAnimator?.isRunning == true
+        spinAnimator?.cancel()
+        spinAnimator = null
+        stopCoastAnimator?.cancel()
+        stopCoastAnimator = null
+        if (animate && wasSpinning) {
+            val current = rotation
+            stopCoastAnimator = ObjectAnimator.ofFloat(this, View.ROTATION, current, current + 24f).apply {
+                duration = 320L
+                interpolator = DecelerateInterpolator()
+                start()
+            }
+        }
+    }
+
+    fun changeState(state: BaseService.State, previousState: BaseService.State, animate: Boolean) {
+        setImageResource(R.drawable.ic_service_volleyball)
+        when (state) {
+            BaseService.State.Connecting -> {
+                hideProgress()
+                delayedAnimation = (context as LifecycleOwner).lifecycleScope.launchWhenStarted {
+                    delay(context.resources.getInteger(android.R.integer.config_mediumAnimTime) + 1000L)
+                    if (::progress.isInitialized) {
+                        progress.isIndeterminate = true
+                        progress.show()
+                    }
+                }
+                shouldSpin = true
+                animateLift(lifted = true, animate = animate)
+                startSpinning()
+            }
+            BaseService.State.Connected -> {
+                delayedAnimation?.cancel()
+                if (::progress.isInitialized) progress.setProgressCompat(1, true)
+                shouldSpin = true
+                animateLift(lifted = true, animate = animate)
+                startSpinning()
+            }
+            BaseService.State.Stopping -> {
+                hideProgress()
+                shouldSpin = false
+                animateLift(lifted = false, animate = animate && previousState == BaseService.State.Connected)
+                stopSpinning(animate && previousState == BaseService.State.Connected)
+            }
+            else -> {
+                hideProgress()
+                shouldSpin = false
+                animateLift(lifted = false, animate = animate)
+                stopSpinning(animate)
+            }
         }
         checked = state == BaseService.State.Connected
         refreshDrawableState()
@@ -127,24 +191,5 @@ class ServiceButton @JvmOverloads constructor(
             context,
             if (enabled) PointerIcon.TYPE_HAND else PointerIcon.TYPE_WAIT
         )
-    }
-
-    private fun changeState(icon: AnimatedState, animate: Boolean) {
-        fun counters(a: AnimatedState, b: AnimatedState): Boolean =
-            a == iconStopped && b == iconConnecting ||
-                    a == iconConnecting && b == iconStopped ||
-                    a == iconConnected && b == iconStopping ||
-                    a == iconStopping && b == iconConnected
-        if (animate) {
-            if (animationQueue.size < 2 || !counters(animationQueue.last, icon)) {
-                animationQueue.add(icon)
-                if (animationQueue.size == 1) icon.start()
-            } else animationQueue.removeLast()
-        } else {
-            animationQueue.peekFirst()?.stop()
-            animationQueue.clear()
-            icon.start()    // force ensureAnimatorSet to be called so that stop() will work
-            icon.stop()
-        }
     }
 }
