@@ -242,7 +242,7 @@
     <string name="no_proxies_found_in_clipboard">Panoda proxy bulunamadı</string>
     <string name="deduplication">Tekilleştirme</string>
     <string name="donate">Bağış Yap</string>
-    <string name="donate_info">Kedi çok tatlı, lütfen kediye biraz para verin</string>
+    <string name="donate_info">Projeyi desteklediğiniz için teşekkürler.</string>
     <string name="ignore_battery_optimizations">Pil optimizasyonlarını yoksay</string>
     <string name="ignore_battery_optimizations_sum">Bazı kısıtlamaları kaldır</string>
     <string name="plugin">Eklenti</string>
@@ -674,9 +674,9 @@ Lütfen Sistem Ayarlarından bu izni verin."</string>
     <string name="hide_weather_city">Şehir adını gizle</string>
     <string name="hide_weather_city_summary">Hava durumu bilgisinde şehir konumunu gizle</string>
     <string name="traffic_title">Trafik</string>
-    <string name="tools_summary">Miku\'dan sihirli kutu yardımı.</string>
-    <string name="logcat_summary">Miku\'nun bugünkü günlüğü.</string>
-    <string name="about_summary">Bu uygulamanın arkasındaki sır.</string>
+    <string name="tools_summary">Ağ tanılama ve yardımcı araçlar.</string>
+    <string name="logcat_summary">Çalışma günlükleri ve hata ayıklama kayıtları.</string>
+    <string name="about_summary">Uygulama bilgileri ve lisanslar.</string>
     <string name="st_status_testing">Test ediliyor...</string>
     <string name="st_status_waiting">Bekleniyor...</string>
     <string name="st_status_running">Çalışıyor...</string>
@@ -709,7 +709,7 @@ Lütfen Sistem Ayarlarından bu izni verin."</string>
     <string name="update_not_available_message">En son sürümü kullanıyorsunuz (%1$s).</string>
     <string name="action_ok">Tamam</string>
     <string name="check_update_failed">Güncelleme kontrolü başarısız: %1$s</string>
-    <string name="update_summary">"Hadi MikuBox\'ı güncelleyelim usta!"</string>
+    <string name="update_summary">KITA BOX güncellemelerini kontrol et.</string>
     <string name="create_shortcut_summary">Ana ekrana kısayol ekle.</string>
     <string name="move_summary">Düzenlemek için başka bir gruba taşı.</string>
     <string name="title_show_welcome_anim">Kalp Animasyonu</string>
@@ -784,63 +784,62 @@ Lütfen Sistem Ayarlarından bu izni verin."</string>
     <string name="hostchecker_success">Başarılı (200 OK)</string>
     <string name="hostchecker_complete">Kontrol Tamamlandı</string>
     
-    <string name="uwu_miku_ui">"Miku\'nun Gardırobu"</string>
-    <string name="uwu_miku_ui_summary">"Haydi Miku'yu giydirip daha da güzelleştirelim!"</string>
+    <string name="uwu_miku_ui">Görünüm ve Tema</string>
+    <string name="uwu_miku_ui_summary">KITA BOX görünümünü, renklerini ve düzenini özelleştirin.</string>
     <string name="uwu_name_title">Uygulama Adı</string>
     <string name="uwu_version_name_title">Sürüm Adı</string>
     <string name="uwu_version_code_title">Sürüm Kodu</string>
     <string name="uwu_package_name_title">Paket Adı</string>
     <string name="uwu_mikubox_author_title">Yazar</string>
     <string name="uwu_build_date_title">Yapım Tarihi</string>
-    <string name="uwu_about_miku_title">Hatsune Miku kimdir?</string>
-    <string name="uwu_about_miku_summary">Hatsune Miku, Crypton Future Media tarafından yayınlanan, CV01 kod adlı Vocaloid tabanlı bir sanal şarkıcıdır. Uzun turkuaz ikili saçları ve net sesiyle tanınan Miku, 16 yaşında bir kız ve dünya çapında ünlü bir sanal idoldür. Müzik, konserler ve animede aktiftir ve hayranları tarafından çok sevilir.</string>
+    <string name="uwu_about_miku_title">Kita Shinsuke hakkında</string>
+    <string name="uwu_about_miku_summary">Kita Shinsuke, Inarizaki Lisesi voleybol takımının 1 numaralı kaptanıdır. Gösterişten uzak disiplini ve istikrarıyla tanınır; günlük rutinlerini her zaman özenle yerine getirir.</string>
     <string name="uwu_about_version_title">Uygulama hakkında</string>
     <string name="uwu_about_version_summary">Uygulama hakkında daha fazla bilgi edinmek için buraya veya ok simgesine dokunun.</string>
-    <string name="uwu_banner_title">usta</string>
-    <string name="uwu_banner_title_custom">Merhaba, %1$s</string>
-    <string name="uwu_banner_settings_summary">"Ayarlar menüsüne
-hoş geldin, lütfen
-ihtiyacın olan
-seçeneği seç."</string>
-    <string name="uwu_banner_summary">"Hadi benimle şarkı söyle!"</string>
-    <string name="uwu_banner_summary_1">Güzel bir gün.</string>
-    <string name="uwu_banner_summary_2">Harika bir gün geçir.</string>
-    <string name="uwu_banner_summary_3">"Hadi sıkı çalışalım!"</string>
-    <string name="uwu_banner_summary_4">Bir şey mi arıyorsun?</string>
-    <string name="uwu_banner_summary_5">"Hadi bugüne odaklanalım!"</string>
-    <string name="uwu_banner_summary_6">İyi günler!</string>
-    <string name="uwu_banner_summary_7">Tekrar Hoş Geldin.</string>
-    <string name="uwu_banner_summary_8">Zihnini aç..!</string>
-    <string name="uwu_banner_summary_9">Sınırı.. aş!</string>
-    <string name="uwu_banner_summary_10">Ne yapıyorsun?</string>
+    <string name="uwu_banner_title">Kita Shinsuke</string>
+    <string name="uwu_banner_title_custom">%1$s</string>
+    <string name="uwu_banner_settings_summary">"Ayarları düzenleyerek
+günlük bağlantınızı
+istikrarlı ve sade tutun."</string>
+    <string name="uwu_banner_summary">日々、丁寧に。</string>
+    <string name="uwu_banner_summary_1">Her zamanki gibi sakin.</string>
+    <string name="uwu_banner_summary_2">Bugünün görevini hakkıyla yap.</string>
+    <string name="uwu_banner_summary_3">Alkışa gerek yok, sadece doğru yap.</string>
+    <string name="uwu_banner_summary_4">Günlük düzeni koru.</string>
+    <string name="uwu_banner_summary_5">Bugünün adımına odaklan.</string>
+    <string name="uwu_banner_summary_6">Tekrar, süreklilik, özen.</string>
+    <string name="uwu_banner_summary_7">Tekrar hoş geldin.</string>
+    <string name="uwu_banner_summary_8">Özen küçük ayrıntılarda belli olur.</string>
+    <string name="uwu_banner_summary_9">Acele etmeden, emin adımlarla.</string>
+    <string name="uwu_banner_summary_10">Bugün üzerine düşeni düzgün yaptın mı?</string>
     <string name="uwu_general_settings_title">Genel ayarlar</string>
-    <string name="uwu_maintainer_title">Bu uygulama bakım aşamasındadır</string>
-    <string name="uwu_maintainer_summary">HatsuneMikuUwU Development</string>
-    <string name="uwu_splash_title">"HatsuneMikuUwU Development Tarafından
-❤️ İle Yapıldı"</string>
+    <string name="uwu_maintainer_title">Bakım ve Geliştirme</string>
+    <string name="uwu_maintainer_summary">zhuangyuan</string>
+    <string name="uwu_splash_title">"日々、丁寧に。
+by zhuangyuan"</string>
     <string name="uwu_splash_summary">Sürüm %1$s (%2$d)</string>
     <string name="uwu_theme_settings_title">Tema ayarları</string>
     <string name="uwu_theme_settings_summary">Vurgu rengini kendin seç</string>
-    <string name="uwu_banner_settings_title">Selam...</string>
+    <string name="uwu_banner_settings_title">Ayarlar</string>
     <string name="uwu_banner_theme_title">Görünüm ve his</string>
     <string name="uwu_banner_theme_summary">Uygulamanın temasını ve renklerini değiştir</string>
 
-    <string name="uwu_miku_gender_title">Cinsiyet </string>
-    <string name="uwu_miku_gender_summary">Kadın</string>
-    <string name="uwu_miku_birthday_title">Doğum Günü </string>
-    <string name="uwu_miku_birthday_summary">31 Ağustos</string>
-    <string name="uwu_miku_age_title">Yaş </string>
-    <string name="uwu_miku_age_summary">16</string>
-    <string name="uwu_miku_voice_title">Ses </string>
-    <string name="uwu_miku_voice_summary">Saki Fujita</string>
-    <string name="uwu_miku_weight_title">Kilo </string>
-    <string name="uwu_miku_weight_summary">42 kg</string>
-    <string name="uwu_miku_height_title">Boy </string>
-    <string name="uwu_miku_height_summary">158 cm</string>
+    <string name="uwu_miku_gender_title">Cinsiyet</string>
+    <string name="uwu_miku_gender_summary">Erkek</string>
+    <string name="uwu_miku_birthday_title">Doğum Günü</string>
+    <string name="uwu_miku_birthday_summary">5 Temmuz</string>
+    <string name="uwu_miku_age_title">Forma Numarası</string>
+    <string name="uwu_miku_age_summary">#1 (Inarizaki Kaptanı)</string>
+    <string name="uwu_miku_voice_title">Seslendiren</string>
+    <string name="uwu_miku_voice_summary">Kenji Nojima</string>
+    <string name="uwu_miku_weight_title">Kilo</string>
+    <string name="uwu_miku_weight_summary">67,5 kg</string>
+    <string name="uwu_miku_height_title">Boy</string>
+    <string name="uwu_miku_height_summary">175,2 cm</string>
 
     <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">MikuBox</string>
-    <string name="uwu_hatsune">Hatsune</string>
+    <string name="uwu_mikubox">KITA BOX</string>
+    <string name="uwu_hatsune">Kita Shinsuke</string>
     <string name="uwu_hsskyboy">NPCN</string>
     <string name="uwu_big_thanks">Çok teşekkürler</string>
 
@@ -848,14 +847,14 @@ seçeneği seç."</string>
     <string name="uwu_next">İleri</string>
     <string name="uwu_start">Başla</string>
     <string name="uwu_welcome_title">Hoş geldiniz</string>
-    <string name="uwu_welcome_summary_1">"MikuBox,
-Android için bir sing-box istemcisi."</string>
-    <string name="uwu_welcome_summary_2">Android için sing-box istemcisi, UwU geliştirmesinden bir Miku UI stili ile.</string>
-    <string name="uwu_welcome_summary_3">Kalp, Kotlin, Java kodu ve daha fazlasıyla yapıldı.</string>
+    <string name="uwu_welcome_summary_1">"KITA BOX,
+Android için sade bir sing-box istemcisi."</string>
+    <string name="uwu_welcome_summary_2">Kita Shinsuke minimal estetiğiyle tasarlanmış sing-box istemcisi.</string>
+    <string name="uwu_welcome_summary_3">日々、丁寧に。 Her günü sükunetle yaşa.</string>
 
-    <string name="uwu_greeting_morning">Günaydın...</string>
-    <string name="uwu_greeting_afternoon">Tünaydın...</string>
-    <string name="uwu_greeting_evening">İyi akşamlar...</string>
-    <string name="uwu_greeting_night">İyi geceler...</string>
-    <string name="uwu_greeting_late_night">"Uyku vakti geldi..."</string>
+    <string name="uwu_greeting_morning">Günaydın. Her zamanki gibi sakin.</string>
+    <string name="uwu_greeting_afternoon">İyi günler. Emin adımlarla devam.</string>
+    <string name="uwu_greeting_evening">İyi akşamlar. Bugünü düzgün tamamla.</string>
+    <string name="uwu_greeting_night">İyi geceler. Bugün için eline sağlık.</string>
+    <string name="uwu_greeting_late_night">Saat geç oldu. Düzenli dinlenmeyi unutma.</string>
 </resources>
