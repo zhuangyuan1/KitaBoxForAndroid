@@ -149,7 +149,7 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
                                         val ctx = requireContext()
                                         val tv = TypedValue()
                                         ctx.theme.resolveAttribute(
-                                            com.google.android.material.R.attr.colorPrimary,
+                                            android.R.attr.colorPrimary,
                                             tv,
                                             true
                                         )
