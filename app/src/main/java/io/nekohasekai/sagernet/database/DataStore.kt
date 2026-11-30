@@ -101,7 +101,7 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var blurBannerHome by configurationStore.boolean("show_horizontal_menu") { true }
     
     var showSplashScreen by configurationStore.boolean("show_splash_screen") { true }
-    var showWelcomeAnim by configurationStore.boolean("key_show_welcome_anim") { true }
+    var showWelcomeAnim by configurationStore.boolean("key_show_welcome_anim") { false }
     var showBannerPreference by configurationStore.boolean("show_banner_preference") { true }
     
     var connectionTestWithIp by configurationStore.boolean("connection_test_with_ip") { false }
