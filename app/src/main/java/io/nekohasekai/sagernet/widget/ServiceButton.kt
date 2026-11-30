@@ -41,6 +41,7 @@ class ServiceButton @JvmOverloads constructor(
         get() = -7f * resources.displayMetrics.density
 
     init {
+        setMaxImageSize((34f * resources.displayMetrics.density).toInt())
         setImageResource(R.drawable.ic_service_volleyball)
     }
 
