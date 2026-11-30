@@ -211,7 +211,7 @@
     <string name="need_reload">Reload layanan proksi buat nerapin perubahan</string>
     <string name="theme">Warna Tema</string>
     <string name="donate">Donasi</string>
-    <string name="donate_info">Kucing itu lucu, kasih duit dong buat kucing</string>
+    <string name="donate_info">Kerjakan hal-hal kecil dengan sungguh-sungguh setiap hari.</string>
     <string name="extra_headers">Header Tambahan</string>
     <string name="username">Username</string>
     <string name="key_opt">Kunci (opsional)</string>
@@ -409,7 +409,7 @@
     <string name="backup_importing">Lagi ngimpor…</string>
     <string name="action_copy">Salin</string>
     <string name="action_open">Buka</string>
-    <string name="please_update" formatted="false">Aplikasimu (%s) udah ketuaan, meow, %s gak bakal bisa dipake lagi kalo gak kamu update, meow～</string>
+    <string name="please_update" formatted="false">Versi aplikasi (%s) sudah lama, sebaiknya perbarui sebelum %s.</string>
     <string name="please_update_force" formatted="false">Versi aplikasimu (%s) udah ketuaan dan berhenti kerja pada %s. Tolong segera upgrade.</string>
     <string name="connection_test_delete_unavailable">Hapus profil yang gak tersedia</string>
     <string name="packet_encoding">Pengodean paket</string>
@@ -641,9 +641,9 @@ Tolong kasih izinnya di Settingan Sistem."</string>
      <string name="hide_weather_city">Sembunyiin nama kota</string>
      <string name="hide_weather_city_summary">Gak usah nampilin nama kota di info cuaca</string>
      <string name="traffic_title">Trafik</string>
-     <string name="tools_summary">Bantuan kotak ajaib dari Miku.</string>
-     <string name="logcat_summary">Catatan harian Miku hari ini.</string>
-     <string name="about_summary">Rahasia di balik aplikasi ini.</string>
+     <string name="tools_summary">Alat dan diagnostik jaringan praktis.</string>
+     <string name="logcat_summary">Catatan aktivitas hari ini.</string>
+     <string name="about_summary">Informasi versi dan proyek aplikasi.</string>
      <string name="st_status_testing">Lagi ngetes...</string>
      <string name="st_status_waiting">Bentar ya...</string>
      <string name="st_status_running">Lagi jalan...</string>
@@ -676,7 +676,7 @@ Tolong kasih izinnya di Settingan Sistem."</string>
     <string name="update_not_available_message">Aplikasi lo udah paling baru kok (%1$s).</string>
     <string name="action_ok">Sip</string>
     <string name="check_update_failed">Gagal ngecek update: %1$s</string>
-    <string name="update_summary">Yuk update MikuBox sayang!</string>
+    <string name="update_summary">Periksa versi terbaru KITA BOX.</string>
     <string name="create_shortcut_summary">Bikin shortcut di home screen.</string>
     <string name="move_summary">Pindahin ke grup laen biar rapih.</string>
     <string name="title_show_welcome_anim">Animasi Love</string>
@@ -689,8 +689,8 @@ Tolong kasih izinnya di Settingan Sistem."</string>
     <string name="reset_font_scale_title">Reset Skala Ukuran Font</string>
     <string name="reset_font_scale_message">Reset ukuran font ke default (100)?</string>
     <string name="display_category">Tampilan</string>
-    <string name="summary_speed_test">Cek seberapa kenceng internetmu sekarang!</string>
-    <string name="summary_free_config">Bebas utak-atik config semaumu, gratis!</string>
+    <string name="summary_speed_test">Ukur kecepatan dan latensi koneksi saat ini.</string>
+    <string name="summary_free_config">Buat konfigurasi uji dasar dengan cepat.</string>
     <string name="profile_shape_title">Bentuk banner profil</string>
     <string name="preference_shape_title">Bentuk ikon</string>
     <string name="pref_disable_bottom_sheet_fragment_title">Matiin bottomsheet di fragment</string>
@@ -751,70 +751,69 @@ Tolong kasih izinnya di Settingan Sistem."</string>
     <string name="hostchecker_success">Sukses (200 OK)</string>
     <string name="hostchecker_complete">Cek Selesai</string>
     
-    <string name="uwu_miku_ui">Lemari Baju Miku</string>
-    <string name="uwu_miku_ui_summary">Yuk, makeover Miku biar makin glowing!</string>
+    <string name="uwu_miku_ui">Tampilan &amp; Tema</string>
+    <string name="uwu_miku_ui_summary">Sesuaikan tampilan, warna, dan tata letak KITA BOX.</string>
     <string name="uwu_name_title">Nama App</string>
     <string name="uwu_version_name_title">Nama Versi</string>
     <string name="uwu_version_code_title">Kode Versi</string>
     <string name="uwu_package_name_title">Nama Paket</string>
     <string name="uwu_mikubox_author_title">Pembuat</string>
     <string name="uwu_build_date_title">Tanggal Build</string>
-    <string name="uwu_about_miku_title">Siapa itu Hatsune Miku?</string>
-    <string name="uwu_about_miku_summary">Hatsune Miku itu penyanyi virtual berbasis Vocaloid yang dirilis sama Crypton Future Media, kode namanya CV01. Dikenal gara-gara rambut twintail panjang warna biru kehijauan sama suaranya yang jernih, dia itu cewek 16 tahun dan idola virtual yang terkenal sedunia. Dia aktif di musik, konser, dan anime, plus disayang banget sama fans-fansnya.</string>
+    <string name="uwu_about_miku_title">Tentang Kita Shinsuke</string>
+    <string name="uwu_about_miku_summary">Kita Shinsuke adalah kapten tim voli SMA Inarizaki bernomor punggung 1. Dikenal karena disiplin yang tenang dan konsistensi, ia selalu menjalani rutinitas harian dengan sungguh-sungguh.</string>
     <string name="uwu_about_version_title">Tentang Aplikasi</string>
     <string name="uwu_about_version_summary">Klik di sini atau ikon panah buat cari tau lebih lanjut tentang aplikasi ini.</string>
-    <string name="uwu_banner_title">sayang</string>
-    <string name="uwu_banner_title_custom">Hai, %1$s</string>
-    <string name="uwu_banner_settings_summary">"Met dateng di menu
-settingan, monggo
-pilih aja opsi mana
-yang kamu butuhin."</string>
-    <string name="uwu_banner_settings_title">Halo disana…</string>
-    <string name="uwu_banner_summary">Yuk, nyanyi bareng aku!</string>
-    <string name="uwu_banner_summary_1">Hari yang indah.</string>
-    <string name="uwu_banner_summary_2">Semoga harimu luar biasa.</string>
-    <string name="uwu_banner_summary_3">Ayo kerja keras!</string>
-    <string name="uwu_banner_summary_4">Lagi nyari sesuatu?</string>
-    <string name="uwu_banner_summary_5">Ayo fokus hari ini!</string>
-    <string name="uwu_banner_summary_6">Semoga harimu asik!</string>
-    <string name="uwu_banner_summary_7">Met dateng kembali.</string>
-    <string name="uwu_banner_summary_8">Buka pikiranmu..!</string>
-    <string name="uwu_banner_summary_9">Tembus..batasnya!</string>
-    <string name="uwu_banner_summary_10">Lagi ngapain?</string>
+    <string name="uwu_banner_title">Kita Shinsuke</string>
+    <string name="uwu_banner_title_custom">%1$s</string>
+    <string name="uwu_banner_settings_summary">"Sesuaikan pengaturan
+agar penggunaan harian
+tetap stabil dan rapi."</string>
+    <string name="uwu_banner_settings_title">Pengaturan</string>
+    <string name="uwu_banner_summary">日々、丁寧に。</string>
+    <string name="uwu_banner_summary_1">Tenang seperti biasa.</string>
+    <string name="uwu_banner_summary_2">Kerjakan tugas hari ini dengan baik.</string>
+    <string name="uwu_banner_summary_3">Tak perlu tepuk tangan, cukup kerjakan dengan benar.</string>
+    <string name="uwu_banner_summary_4">Jaga rutinitas tetap teratur.</string>
+    <string name="uwu_banner_summary_5">Fokus pada langkah hari ini.</string>
+    <string name="uwu_banner_summary_6">Kebiasaan harian adalah segalanya.</string>
+    <string name="uwu_banner_summary_7">Selamat datang kembali.</string>
+    <string name="uwu_banner_summary_8">Ketelitian terlihat dari hal kecil.</string>
+    <string name="uwu_banner_summary_9">Melangkah mantap selangkah demi selangkah.</string>
+    <string name="uwu_banner_summary_10">Sudahkah bagian hari ini dikerjakan dengan baik?</string>
     <string name="uwu_general_settings_title">Settingan Umum</string>
-    <string name="uwu_maintainer_title">Aplikasi ini dalam pemeliharaan</string>
-    <string name="uwu_maintainer_summary">Tim Developer HatsuneMikuUwU</string>
-    <string name="uwu_splash_title">"Dibuat pake ❤️
-Sama Tim Developer HatsuneMikuUwU"</string>
+    <string name="uwu_maintainer_title">Dikelola oleh</string>
+    <string name="uwu_maintainer_summary">zhuangyuan</string>
+    <string name="uwu_splash_title">"日々、丁寧に。
+by zhuangyuan"</string>
     <string name="uwu_splash_summary">Versi %1$s (%2$d)</string>
     <string name="uwu_theme_settings_title">Settingan Tema</string>
     <string name="uwu_theme_settings_summary">Pilih warna aksenmu sendiri</string>
     <string name="uwu_banner_theme_title">Tampilan dan nuansa</string>
     <string name="uwu_banner_theme_summary">Ubah tema dan warna aplikasi</string>
     <string name="uwu_miku_gender_title">Jenis Kelamin</string>
-    <string name="uwu_miku_gender_summary">Cewek</string>
+    <string name="uwu_miku_gender_summary">Laki-laki</string>
     <string name="uwu_miku_birthday_title">Ulang Tahun</string>
-    <string name="uwu_miku_birthday_summary">31 Agustus</string>
-    <string name="uwu_miku_age_title">Umur</string>
-    <string name="uwu_miku_age_summary">16</string>
-    <string name="uwu_miku_voice_title">Suara</string>
-    <string name="uwu_miku_voice_summary">Saki Fujita</string>
+    <string name="uwu_miku_birthday_summary">5 Juli</string>
+    <string name="uwu_miku_age_title">Nomor Punggung</string>
+    <string name="uwu_miku_age_summary">#1 (Kapten Inarizaki)</string>
+    <string name="uwu_miku_voice_title">Pengisi Suara</string>
+    <string name="uwu_miku_voice_summary">Kenji Nojima</string>
     <string name="uwu_miku_weight_title">Berat</string>
-    <string name="uwu_miku_weight_summary">42 kg</string>
+    <string name="uwu_miku_weight_summary">67,5 kg</string>
     <string name="uwu_miku_height_title">Tinggi</string>
-    <string name="uwu_miku_height_summary">158 cm</string>
+    <string name="uwu_miku_height_summary">175,2 cm</string>
     <string name="uwu_skip">Lewatin</string>
     <string name="uwu_next">Lanjut</string>
     <string name="uwu_start">Mulai</string>
     <string name="uwu_welcome_title">Met dateng di</string>
-    <string name="uwu_welcome_summary_1">"MikuBox,
-klien sing-box buat Android."</string>
-    <string name="uwu_welcome_summary_2">Klien Sing-box buat Android dengan gaya UI Miku dari tim developer UwU.</string>
-    <string name="uwu_welcome_summary_3">Dibuat dengan Cinta, Gradle, Kotlin, kode Java, dan lainnya.</string>
-    <string name="uwu_greeting_morning">Met Pagi...</string>
-    <string name="uwu_greeting_afternoon">Met Siang...</string>
-    <string name="uwu_greeting_evening">Met Sore...</string>
-    <string name="uwu_greeting_night">Met Malem...</string>
-    <string name="uwu_greeting_late_night">Waktunya bobo...</string>
+    <string name="uwu_welcome_summary_1">"KITA BOX,
+klien sing-box minimalis untuk Android."</string>
+    <string name="uwu_welcome_summary_2">Ditenagai sing-box dengan estetika minimalis Kita Shinsuke.</string>
+    <string name="uwu_welcome_summary_3">日々、丁寧に。 Jalani setiap hari dengan tenang.</string>
+    <string name="uwu_greeting_morning">Selamat pagi. Tenang seperti biasa.</string>
+    <string name="uwu_greeting_afternoon">Selamat siang. Terus melangkah mantap.</string>
+    <string name="uwu_greeting_evening">Selamat sore. Tuntaskan tugas hari ini.</string>
+    <string name="uwu_greeting_night">Selamat malam. Kerja bagus hari ini.</string>
+    <string name="uwu_greeting_late_night">Sudah larut. Istirahatlah dengan teratur.</string>
 
 </resources>
