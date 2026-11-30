@@ -462,7 +462,7 @@
             app:entries="@array/fab_style_entry"
             app:entryValues="@array/int_array_2"
             app:useSimpleSummaryProvider="true"
-            app:icon="@drawable/ic_service_busy" />
+            app:icon="@drawable/ic_service_volleyball" />
 
     </PreferenceCategory>
 
