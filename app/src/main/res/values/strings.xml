@@ -276,7 +276,7 @@
     <string name="no_proxies_found_in_clipboard">No proxies found in the clipboard</string>
     <string name="deduplication">Deduplication</string>
     <string name="donate">Donate</string>
-    <string name="donate_info">The cat is cute, please give the cat some money</string>
+    <string name="donate_info">Do the small things properly, every single day.</string>
     <string name="ignore_battery_optimizations">Ignore battery optimizations</string>
     <string name="ignore_battery_optimizations_sum">Remove some restrictions</string>
     <!-- plugin -->
@@ -633,7 +633,7 @@ Please grant this permission in System Settings."</string>
     <string name="ip_info_show_ip_in_two_line_title">Display IP Info in Separate Line</string>
     <string name="theme_category">Theme</string>
     <string name="bottom_bar_category">Bottom bar</string>
-    <string name="opsional_category">Opsional</string>
+    <string name="opsional_category">Optional</string>
     <string name="style_category_entries_1">Style 1</string>
     <string name="style_category_entries_2">Style 2</string>
     <string name="style_category_entries_3">Style 3</string>
@@ -738,9 +738,9 @@ Please grant this permission in System Settings."</string>
     <string name="hide_weather_city">Hide city name</string>
     <string name="hide_weather_city_summary">Hide the city location in weather info</string>
     <string name="traffic_title">Traffic</string>
-    <string name="tools_summary">Magic box assistance from Miku.</string>
-    <string name="logcat_summary">Miku diary for today.</string>
-    <string name="about_summary">The secret behind this app.</string>
+    <string name="tools_summary">Practical network diagnostics and utilities.</string>
+    <string name="logcat_summary">Today's runtime log.</string>
+    <string name="about_summary">Version details and project information.</string>
     <string name="st_status_testing">Testing...</string>
     <string name="st_status_waiting">Waiting...</string>
     <string name="st_status_running">Running...</string>
@@ -773,7 +773,7 @@ Please grant this permission in System Settings."</string>
     <string name="update_not_available_message">You are using the latest version (%1$s).</string>
     <string name="action_ok">OK</string>
     <string name="check_update_failed">Failed to check update: %1$s</string>
-    <string name="update_summary">"Let's update MikuBox master!"</string>
+    <string name="update_summary">Check for the latest KITA BOX release.</string>
     <string name="create_shortcut_summary">Add shortcut to home screen.</string>
     <string name="move_summary">Move to another group to organize.</string>
     <string name="title_show_welcome_anim">Heart Animation</string>
@@ -786,8 +786,8 @@ Please grant this permission in System Settings."</string>
     <string name="reset_font_scale_title">Reset Font Scale Size</string>
     <string name="reset_font_scale_message">Reset font size to default (100)?</string>
     <string name="display_category">Display</string>
-    <string name="summary_speed_test">Check how fast your internet is right now!</string>
-    <string name="summary_free_config">Customize your config freely, for free!</string>
+    <string name="summary_speed_test">Measure your current connection speed and latency.</string>
+    <string name="summary_free_config">Generate basic test configurations quickly.</string>
     <string name="profile_shape_title"> Banner profile shape</string> 
     <string name="preference_shape_title">Icon shape</string>
     <string name="mal_title_about">About</string>
@@ -854,60 +854,59 @@ Please grant this permission in System Settings."</string>
     <string name="hostchecker_complete">Check Complete</string>
 
     <!-- uwu -->
-    <string name="uwu_miku_ui">"Miku's Wardrobe"</string>
-    <string name="uwu_miku_ui_summary">"Let's dress up Miku to make her even cuter!"</string>
+    <string name="uwu_miku_ui">Look &amp; Theme</string>
+    <string name="uwu_miku_ui_summary">Customize the appearance, palette, and layout of KITA BOX.</string>
     <string name="uwu_name_title">App Name</string>
     <string name="uwu_version_name_title">Version Name</string>
     <string name="uwu_version_code_title">Version Code</string>
     <string name="uwu_package_name_title">Package Name</string>
     <string name="uwu_mikubox_author_title">Author</string>
     <string name="uwu_build_date_title">Build Date</string>
-    <string name="uwu_about_miku_title">Who is Hatsune Miku?</string>
-    <string name="uwu_about_miku_summary">Hatsune Miku is a Vocaloid-based virtual singer released by Crypton Future Media, code-named CV01. Known for her long turquoise twintails and clear voice, she is a 16-year-old girl and a globally renowned virtual idol. She is active in music, concerts, and anime, and is deeply loved by her fans.</string>
+    <string name="uwu_about_miku_title">About Kita Shinsuke</string>
+    <string name="uwu_about_miku_summary">Kita Shinsuke is the captain of Inarizaki High's volleyball team, wearing jersey number 1. Known for his calm discipline and quiet consistency, he treats every daily routine with care.</string>
     <string name="uwu_about_version_title">About app</string>
     <string name="uwu_about_version_summary">Tap here or arrow icon to know more about the app.</string>
-    <string name="uwu_banner_title">master</string>
-    <string name="uwu_banner_title_custom">Hi, %1$s</string>
-    <string name="uwu_banner_settings_summary">"Welcome to the settings
-menu, please select
-whichever option
-you need."</string>
-    <string name="uwu_banner_summary">"Let's sing with me!"</string>
-    <string name="uwu_banner_summary_1">Beautiful day.</string>
-    <string name="uwu_banner_summary_2">Have a wonderful day.</string>
-    <string name="uwu_banner_summary_3">"Let's work hard!"</string>
-    <string name="uwu_banner_summary_4">Looking for something?</string>
-    <string name="uwu_banner_summary_5">"Let's focus on today!"</string>
-    <string name="uwu_banner_summary_6">Have a nice day!</string>
-    <string name="uwu_banner_summary_7">Welcome Back.</string>
-    <string name="uwu_banner_summary_8">Open your mind..!</string>
-    <string name="uwu_banner_summary_9">Break.. the limit!</string>
-    <string name="uwu_banner_summary_10">What are U doing?</string>
+    <string name="uwu_banner_title">Kita Shinsuke</string>
+    <string name="uwu_banner_title_custom">%1$s</string>
+    <string name="uwu_banner_settings_summary">"Adjust your preferences
+to keep daily use
+steady and reliable."</string>
+    <string name="uwu_banner_summary">日々、丁寧に。</string>
+    <string name="uwu_banner_summary_1">Steady as always.</string>
+    <string name="uwu_banner_summary_2">Do today's work properly.</string>
+    <string name="uwu_banner_summary_3">No applause needed, just do it right.</string>
+    <string name="uwu_banner_summary_4">Keep your routine steady.</string>
+    <string name="uwu_banner_summary_5">Focus on the step right in front of you.</string>
+    <string name="uwu_banner_summary_6">Daily habits are everything.</string>
+    <string name="uwu_banner_summary_7">Welcome back.</string>
+    <string name="uwu_banner_summary_8">Care shows in the smallest details.</string>
+    <string name="uwu_banner_summary_9">One steady step at a time.</string>
+    <string name="uwu_banner_summary_10">Have you done today's part properly?</string>
     <string name="uwu_general_settings_title">General settings</string>
-    <string name="uwu_maintainer_title">This app is under maintenance</string>
-    <string name="uwu_maintainer_summary">HatsuneMikuUwU Development</string>
-    <string name="uwu_splash_title">"Made With ❤️
-By HatsuneMikuUwU Development"</string>
+    <string name="uwu_maintainer_title">Maintained by</string>
+    <string name="uwu_maintainer_summary">zhuangyuan</string>
+    <string name="uwu_splash_title">"日々、丁寧に。
+by zhuangyuan"</string>
     <string name="uwu_splash_summary">Version %1$s (%2$d)</string>
     <string name="uwu_theme_settings_title">Theme settings</string>
     <string name="uwu_theme_settings_summary">Choose the accent color yourself</string>
-    <string name="uwu_banner_settings_title">Hello there...</string>
+    <string name="uwu_banner_settings_title">Settings</string>
     <string name="uwu_banner_theme_title">Look and feel</string>
     <string name="uwu_banner_theme_summary">Change the theme and colors of the app</string>
 
     <!-- miku-->
-    <string name="uwu_miku_gender_title">Gender </string>
-    <string name="uwu_miku_gender_summary">Female</string>
-    <string name="uwu_miku_birthday_title">Birthday </string>
-    <string name="uwu_miku_birthday_summary">August 31</string>
-    <string name="uwu_miku_age_title">Age </string>
-    <string name="uwu_miku_age_summary">16</string>
-    <string name="uwu_miku_voice_title">Voice </string>
-    <string name="uwu_miku_voice_summary">Saki Fujita</string>
-    <string name="uwu_miku_weight_title">Weight </string>
-    <string name="uwu_miku_weight_summary">42 kg</string>
-    <string name="uwu_miku_height_title">Height </string>
-    <string name="uwu_miku_height_summary">158 cm</string>
+    <string name="uwu_miku_gender_title">Gender</string>
+    <string name="uwu_miku_gender_summary">Male</string>
+    <string name="uwu_miku_birthday_title">Birthday</string>
+    <string name="uwu_miku_birthday_summary">July 5</string>
+    <string name="uwu_miku_age_title">Jersey</string>
+    <string name="uwu_miku_age_summary">#1 (Inarizaki Captain)</string>
+    <string name="uwu_miku_voice_title">Voice</string>
+    <string name="uwu_miku_voice_summary">Kenji Nojima</string>
+    <string name="uwu_miku_weight_title">Weight</string>
+    <string name="uwu_miku_weight_summary">67.5 kg</string>
+    <string name="uwu_miku_height_title">Height</string>
+    <string name="uwu_miku_height_summary">175.2 cm</string>
 
     <string name="uwu_nekobox">NekoBox</string>
     <string name="uwu_mikubox">MikuBox</string>
@@ -920,15 +919,15 @@ By HatsuneMikuUwU Development"</string>
     <string name="uwu_next">Next</string>
     <string name="uwu_start">Start</string>
     <string name="uwu_welcome_title">Welcome to</string>
-    <string name="uwu_welcome_summary_1">"MikuBox,
-A sing-box client for Android."</string>
-    <string name="uwu_welcome_summary_2">Sing-box client for Android With a Miku UI style from the UwU development.</string>
-    <string name="uwu_welcome_summary_3">Made with Heart, Kotlin, Java code and more.</string>
+    <string name="uwu_welcome_summary_1">"KITA BOX,
+A minimalist sing-box client for Android."</string>
+    <string name="uwu_welcome_summary_2">Powered by sing-box with a calm Kita Shinsuke minimalist aesthetic.</string>
+    <string name="uwu_welcome_summary_3">日々、丁寧に。 Do every day with care.</string>
 
     <!-- greeting -->
-    <string name="uwu_greeting_morning">Good morning...</string>
-    <string name="uwu_greeting_afternoon">Good afternoon...</string>
-    <string name="uwu_greeting_evening">Good evening...</string>
-    <string name="uwu_greeting_night">Good night...</string>
-    <string name="uwu_greeting_late_night">"It's time to go to sleep..."</string>
+    <string name="uwu_greeting_morning">Good morning. Steady as always.</string>
+    <string name="uwu_greeting_afternoon">Good afternoon. Keep moving steadily.</string>
+    <string name="uwu_greeting_evening">Good evening. Wrap up the day well.</string>
+    <string name="uwu_greeting_night">Good night. Well done today.</string>
+    <string name="uwu_greeting_late_night">It's late. Keep a steady rest.</string>
 </resources>
