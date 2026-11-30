@@ -34,6 +34,10 @@ import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.bg.BaseService
 import io.nekohasekai.sagernet.widget.StatsBar
 import androidx.core.widget.NestedScrollView
+import android.util.TypedValue
+import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import io.nekohasekai.sagernet.utils.showBlur
 
 class AboutFragment : ToolbarFragment(R.layout.layout_about) {
 
@@ -98,6 +102,9 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
 
     class AboutContent : MaterialAboutFragment() {
 
+        private var easterEggTapCount = 0
+        private var lastEasterEggTapTime = 0L
+
         val requestIgnoreBatteryOptimizations = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { (resultCode, _) ->
@@ -129,7 +136,37 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
                                 .icon(R.drawable.ic_package_variant_closed)
                                 .text(getString(R.string.version_x, "sing-box"))
                                 .subText(Libcore.versionBox())
-                                .setOnClickAction { }
+                                .setOnClickAction {
+                                    val now = System.currentTimeMillis()
+                                    if (now - lastEasterEggTapTime > 1000L) {
+                                        easterEggTapCount = 1
+                                    } else {
+                                        easterEggTapCount++
+                                    }
+                                    lastEasterEggTapTime = now
+                                    if (easterEggTapCount >= 5) {
+                                        easterEggTapCount = 0
+                                        val ctx = requireContext()
+                                        val tv = TypedValue()
+                                        ctx.theme.resolveAttribute(
+                                            com.google.android.material.R.attr.colorPrimary,
+                                            tv,
+                                            true
+                                        )
+                                        val volleyballIcon = ContextCompat.getDrawable(
+                                            ctx,
+                                            R.drawable.ic_service_volleyball
+                                        )?.mutate()?.apply {
+                                            setTint(tv.data)
+                                        }
+                                        MaterialAlertDialogBuilder(ctx)
+                                            .setIcon(volleyballIcon)
+                                            .setTitle("For Toda Akirakawa")
+                                            .setMessage("ちゃんとやれば、ちゃんと返ってくる。\n\n— zhuangyuan")
+                                            .setPositiveButton(android.R.string.ok, null)
+                                            .showBlur()
+                                    }
+                                }
                                 .build())
                         .addItem(
                             MaterialAboutActionItem.Builder()
