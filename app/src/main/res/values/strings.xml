@@ -739,7 +739,7 @@ Please grant this permission in System Settings."</string>
     <string name="hide_weather_city_summary">Hide the city location in weather info</string>
     <string name="traffic_title">Traffic</string>
     <string name="tools_summary">Practical network diagnostics and utilities.</string>
-    <string name="logcat_summary">Today's runtime log.</string>
+    <string name="logcat_summary">Today\'s runtime log.</string>
     <string name="about_summary">Version details and project information.</string>
     <string name="st_status_testing">Testing...</string>
     <string name="st_status_waiting">Waiting...</string>
@@ -863,7 +863,7 @@ Please grant this permission in System Settings."</string>
     <string name="uwu_mikubox_author_title">Author</string>
     <string name="uwu_build_date_title">Build Date</string>
     <string name="uwu_about_miku_title">About Kita Shinsuke</string>
-    <string name="uwu_about_miku_summary">Kita Shinsuke is the captain of Inarizaki High's volleyball team, wearing jersey number 1. Known for his calm discipline and quiet consistency, he treats every daily routine with care.</string>
+    <string name="uwu_about_miku_summary">Kita Shinsuke is the captain of Inarizaki High\'s volleyball team, wearing jersey number 1. Known for his calm discipline and quiet consistency, he treats every daily routine with care.</string>
     <string name="uwu_about_version_title">About app</string>
     <string name="uwu_about_version_summary">Tap here or arrow icon to know more about the app.</string>
     <string name="uwu_banner_title">Kita Shinsuke</string>
@@ -873,7 +873,7 @@ to keep daily use
 steady and reliable."</string>
     <string name="uwu_banner_summary">日々、丁寧に。</string>
     <string name="uwu_banner_summary_1">Steady as always.</string>
-    <string name="uwu_banner_summary_2">Do today's work properly.</string>
+    <string name="uwu_banner_summary_2">Do today\'s work properly.</string>
     <string name="uwu_banner_summary_3">No applause needed, just do it right.</string>
     <string name="uwu_banner_summary_4">Keep your routine steady.</string>
     <string name="uwu_banner_summary_5">Focus on the step right in front of you.</string>
@@ -881,7 +881,7 @@ steady and reliable."</string>
     <string name="uwu_banner_summary_7">Welcome back.</string>
     <string name="uwu_banner_summary_8">Care shows in the smallest details.</string>
     <string name="uwu_banner_summary_9">One steady step at a time.</string>
-    <string name="uwu_banner_summary_10">Have you done today's part properly?</string>
+    <string name="uwu_banner_summary_10">Have you done today\'s part properly?</string>
     <string name="uwu_general_settings_title">General settings</string>
     <string name="uwu_maintainer_title">Maintained by</string>
     <string name="uwu_maintainer_summary">zhuangyuan</string>
@@ -909,8 +909,8 @@ by zhuangyuan"</string>
     <string name="uwu_miku_height_summary">175.2 cm</string>
 
     <string name="uwu_nekobox">NekoBox</string>
-    <string name="uwu_mikubox">MikuBox</string>
-    <string name="uwu_hatsune">Hatsune</string>
+    <string name="uwu_mikubox">KITA BOX</string>
+    <string name="uwu_hatsune">Kita Shinsuke</string>
     <string name="uwu_hsskyboy">NPCN</string>
     <string name="uwu_big_thanks">Big thanks</string>
 
@@ -929,5 +929,5 @@ A minimalist sing-box client for Android."</string>
     <string name="uwu_greeting_afternoon">Good afternoon. Keep moving steadily.</string>
     <string name="uwu_greeting_evening">Good evening. Wrap up the day well.</string>
     <string name="uwu_greeting_night">Good night. Well done today.</string>
-    <string name="uwu_greeting_late_night">It's late. Keep a steady rest.</string>
+    <string name="uwu_greeting_late_night">It\'s late. Keep a steady rest.</string>
 </resources>
