@@ -163,6 +163,7 @@ class AboutFragment : ToolbarFragment(R.layout.layout_about) {
                                             .setIcon(volleyballIcon)
                                             .setTitle("For Toda Akirakawa")
                                             .setMessage("ちゃんとやれば、ちゃんと返ってくる。\n\n— zhuangyuan")
+                                            .setCancelable(false)
                                             .setPositiveButton(android.R.string.ok, null)
                                             .showBlur()
                                     }
