@@ -21,7 +21,7 @@
 
 ## 安装与使用 / Installation
 
-1. 前往本仓库右侧 **Releases** 页面下载最新版已签名 APK 直接安装。
+1. 前往本仓库 **Releases** 页面下载最新版已签名 APK 直接安装。
 2. 支持 Android 5.0 及以上系统（已在 Android 16 设备实测稳定运行）。
 3. 若在较旧内核设备上遇到连接或测速异常，建议在设置中将 **TUN 实现** 设为 `gVisor`，并关闭 `FakeDNS` 与 `IPv6`。
 
