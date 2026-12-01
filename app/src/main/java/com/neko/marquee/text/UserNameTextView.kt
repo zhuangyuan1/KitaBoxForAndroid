@@ -7,6 +7,7 @@ import android.view.View
 import androidx.appcompat.widget.AppCompatTextView
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.database.DataStore
+import java.util.Calendar
 
 class UserNameTextView : AppCompatTextView {
     
@@ -29,14 +30,24 @@ class UserNameTextView : AppCompatTextView {
         updateTextFromDataStore()
     }
 
+    private fun isTodaBirthday(): Boolean {
+        val cal = Calendar.getInstance()
+        return cal.get(Calendar.MONTH) == Calendar.DECEMBER &&
+            cal.get(Calendar.DAY_OF_MONTH) == 2
+    }
+
     private fun updateTextFromDataStore() {
-        var rawName = DataStore.customProfileName
+        val finalString = if (isTodaBirthday()) {
+            "To Toda"
+        } else {
+            var rawName = DataStore.customProfileName
 
-        if (rawName.isNullOrEmpty()) {
-            rawName = context.getString(R.string.uwu_banner_title)
+            if (rawName.isNullOrEmpty()) {
+                rawName = context.getString(R.string.uwu_banner_title)
+            }
+
+            context.getString(R.string.uwu_banner_title_custom, rawName)
         }
-
-        val finalString = context.getString(R.string.uwu_banner_title_custom, rawName)
 
         if (text.toString() != finalString) {
             text = finalString

@@ -141,17 +141,26 @@ class Greetings @JvmOverloads constructor(
         }
     }
 
+    private fun isTodaBirthday(cal: Calendar): Boolean {
+        return cal.get(Calendar.MONTH) == Calendar.DECEMBER &&
+            cal.get(Calendar.DAY_OF_MONTH) == 2
+    }
+
     private fun updateDisplay() {
-        val hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        @StringRes val greetRes = when (hour) {
-            in 5..10 -> R.string.uwu_greeting_morning
-            in 11..14 -> R.string.uwu_greeting_afternoon
-            in 15..18 -> R.string.uwu_greeting_evening
-            in 19..23 -> R.string.uwu_greeting_night
-            else -> R.string.uwu_greeting_late_night
+        val cal = Calendar.getInstance()
+        val greeting = if (isTodaBirthday(cal)) {
+            "お誕生日おめでとう。これからの一年も、ちゃんとええ毎日になりますように。"
+        } else {
+            val hour = cal.get(Calendar.HOUR_OF_DAY)
+            @StringRes val greetRes = when (hour) {
+                in 5..10 -> R.string.uwu_greeting_morning
+                in 11..14 -> R.string.uwu_greeting_afternoon
+                in 15..18 -> R.string.uwu_greeting_evening
+                in 19..23 -> R.string.uwu_greeting_night
+                else -> R.string.uwu_greeting_late_night
+            }
+            context.getString(greetRes)
         }
-        
-        val greeting = context.getString(greetRes)
         val sb = StringBuilder(greeting)
 
         if (showWeather && cachedCode != -1 && cachedTemp != -999) {
@@ -171,10 +180,12 @@ class Greetings @JvmOverloads constructor(
             sb.append(" $cachedTemp°C$locationSuffix")
         }
 
-        text = sb.toString()
-        
-        isSelected = false
-        isSelected = true 
+        val newText = sb.toString()
+        if (text.toString() != newText) {
+            text = newText
+            isSelected = false
+            isSelected = true
+        }
     }
 
     private suspend fun fetchWeather() {
