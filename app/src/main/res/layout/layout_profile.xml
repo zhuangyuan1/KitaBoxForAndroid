@@ -37,10 +37,15 @@
             key="uwu_icon_profile_server">
 
             <FrameLayout
+                android:id="@+id/test_button"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10.0dip"
-                android:layout_marginEnd="5.0dip">
+                android:layout_marginEnd="5.0dip"
+                android:clickable="true"
+                android:contentDescription="@string/connection_test"
+                android:focusable="true"
+                android:foreground="?selectableItemBackgroundBorderless">
 
                 <com.neko.widget.DynamicShapeImageView
                     android:layout_width="45.0dip"
@@ -48,10 +53,11 @@
                     android:scaleType="centerCrop" />
 
                 <androidx.preference.internal.PreferenceImageView
+                    android:id="@+id/test_icon"
                     android:layout_width="25.0dip"
                     android:layout_height="25.0dip"
                     android:layout_gravity="center"
-                    android:src="@drawable/ic_social_emoji_symbols"
+                    android:src="@drawable/ic_profile_urltest"
                     android:tint="?colorIcon" />
             </FrameLayout>
         </com.neko.widget.LayoutOff>
