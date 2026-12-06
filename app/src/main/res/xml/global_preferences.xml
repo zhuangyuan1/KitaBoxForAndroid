@@ -202,7 +202,7 @@
         
         <com.takisoft.preferencex.SimpleMenuPreference
             android:layout="@layout/uwu_mid"
-            app:defaultValue="2"
+            app:defaultValue="0"
             app:entries="@array/ipv6_mode"
             app:entryValues="@array/int_array_4"
             app:icon="@drawable/ic_image_looks_6"
@@ -370,6 +370,7 @@
             android:widgetLayout="@layout/uwu_switch"
             android:summaryOn="@string/on"
             android:summaryOff="@string/off"
+            app:defaultValue="true"
             app:icon="@drawable/ic_baseline_flip_camera_android_24"
             app:key="wakeResetConnections"
             app:title="@string/wake_reset_connections"
