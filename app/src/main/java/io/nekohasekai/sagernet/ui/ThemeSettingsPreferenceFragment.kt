@@ -262,7 +262,7 @@ class ThemeSettingsPreferenceFragment : PreferenceFragmentCompat() {
         updateSheetBannerState()
 
         findPreference<CustomBannerPreference>("key_check_update")?.setOnPreferenceClickListener {
-            val jsonUrl = "https://raw.githubusercontent.com/HatsuneMikuUwU/MikuBoxForAndroid/refs/heads/UwU/update/update.json"
+            val jsonUrl = "https://raw.githubusercontent.com/zhuangyuan1/KitaBoxForAndroid/refs/heads/kitabox-1.4/update/update.json"
             
             snackbar(getString(R.string.check_update_checking)).show()
             
