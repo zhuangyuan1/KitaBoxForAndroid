@@ -57,7 +57,7 @@
             android:layout="@layout/uwu_top"
             android:key="app_font_pref"
             android:title="@string/pref_font_style_title"
-            android:defaultValue="default"
+            android:defaultValue="ibm_plex_sans"
             android:entries="@array/app_font_entries"
             android:entryValues="@array/app_font_values"
             app:useSimpleSummaryProvider="true"
