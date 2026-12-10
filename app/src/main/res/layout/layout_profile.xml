@@ -160,6 +160,7 @@
                     android:id="@+id/traffic_text"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFeatureSettings="tnum"
                     android:text="@string/traffic"
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
                     android:textColor="?colorOnSurfaceVariant"
@@ -192,6 +193,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="4.0dip"
+                    android:fontFeatureSettings="tnum"
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
                     android:textColor="?colorPrimary"
                     android:textSize="12.0sp" />
