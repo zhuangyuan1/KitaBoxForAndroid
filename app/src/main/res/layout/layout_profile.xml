@@ -90,7 +90,7 @@
                         android:layout_height="wrap_content"
                         android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleMedium"
                         android:textColor="?colorOnSurface"
-                        android:textSize="17.0sp" />
+                        android:textSize="16.0sp" />
                 </LinearLayout>
 
                 <androidx.appcompat.widget.AppCompatImageView
@@ -164,7 +164,7 @@
                     android:text="@string/traffic"
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
                     android:textColor="?colorOnSurfaceVariant"
-                    android:textSize="12.0sp" />
+                    android:textSize="13.0sp" />
             </LinearLayout>
 
             <LinearLayout
@@ -181,7 +181,7 @@
                     android:layout_height="wrap_content"
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
                     android:textColor="?colorPrimary"
-                    android:textSize="12.0sp" />
+                    android:textSize="13.0sp" />
 
                 <View
                     android:layout_width="0.0dip"
@@ -196,7 +196,7 @@
                     android:fontFeatureSettings="tnum"
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
                     android:textColor="?colorPrimary"
-                    android:textSize="12.0sp" />
+                    android:textSize="13.0sp" />
             </LinearLayout>
 
         </LinearLayout>

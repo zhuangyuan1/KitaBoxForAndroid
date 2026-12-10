@@ -70,7 +70,7 @@
                     android:marqueeRepeatLimit="marquee_forever" />
                 <com.neko.marquee.text.AutoMarqueeTextView
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleMedium"
-                    android:textSize="17.0sp"
+                    android:textSize="16.0sp"
                     android:textColor="?android:textColorPrimaryInverse"
                     android:ellipsize="marquee"
                     android:layout_gravity="fill_horizontal"

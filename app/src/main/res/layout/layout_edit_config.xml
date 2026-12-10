@@ -26,6 +26,7 @@
             android:layout_height="match_parent"
             android:background="@null"
             android:completionThreshold="2"
+            android:fontFamily="@font/jetbrains_mono"
             android:importantForAutofill="no"
             android:scrollbars="none" />
 

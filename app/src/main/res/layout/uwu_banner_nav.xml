@@ -73,7 +73,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="KITA BOX"
-                    android:fontFamily="@font/uwu_font_title"
+                    android:fontFamily="@font/ibm_plex_sans"
+                    android:textStyle="bold"
                     app:layout_constraintStart_toStartOf="@+id/miku_ui"
                     app:layout_constraintTop_toBottomOf="@+id/miku_ui" />
                 <TextView
@@ -83,7 +84,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="for"
-                    android:fontFamily="@font/uwu_font_title"
+                    android:fontFamily="@font/ibm_plex_sans"
+                    android:textStyle="bold"
                     app:layout_constraintEnd_toStartOf="@+id/title3"
                     app:layout_constraintStart_toEndOf="@+id/title"
                     app:layout_constraintTop_toBottomOf="@+id/miku_ui" />
@@ -94,7 +96,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Android"
-                    android:fontFamily="@font/uwu_font_title"
+                    android:fontFamily="@font/ibm_plex_sans"
+                    android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="@+id/miku_ui"
                     app:layout_constraintTop_toBottomOf="@+id/miku_ui" />
                 <TextView
@@ -105,7 +108,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Customized"
-                    android:fontFamily="@font/uwu_font_summary"
+                    android:fontFamily="@font/ibm_plex_sans"
                     app:layout_constraintHorizontal_chainStyle="spread"
                     app:layout_constraintStart_toStartOf="@+id/title"
                     app:layout_constraintTop_toBottomOf="@+id/title" />
@@ -117,7 +120,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="by"
-                    android:fontFamily="@font/uwu_font_summary"
+                    android:fontFamily="@font/ibm_plex_sans"
                     app:layout_constraintEnd_toStartOf="@+id/summary3"
                     app:layout_constraintStart_toEndOf="@+id/summary"
                     app:layout_constraintTop_toBottomOf="@+id/title2" />
@@ -129,7 +132,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="zhuangyuan"
-                    android:fontFamily="@font/uwu_font_summary"
+                    android:fontFamily="@font/ibm_plex_sans"
                     app:layout_constraintEnd_toEndOf="@+id/title3"
                     app:layout_constraintTop_toBottomOf="@+id/title3" />
             </androidx.constraintlayout.widget.ConstraintLayout>
@@ -192,7 +195,7 @@
                             android:layout_height="wrap_content">
                             <com.neko.marquee.text.UserNameTextView
                                 android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleMedium"
-                                android:textSize="17.0sp"
+                                android:textSize="16.0sp"
                                 android:textColor="?colorOnSecondaryContainer"
                                 android:ellipsize="marquee"
                                 android:layout_width="wrap_content"
