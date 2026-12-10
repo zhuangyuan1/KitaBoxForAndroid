@@ -1599,9 +1599,8 @@ class ConfigurationFragment @JvmOverloads constructor(
         val profileStatus: TextView = view.findViewById(R.id.profile_status)
         val trafficText: TextView = view.findViewById(R.id.traffic_text)
         val selectedView: LinearLayout = view.findViewById(R.id.selected_view)
-        val editButton: ImageView = view.findViewById(R.id.edit)
-        val shareButton: ImageView = view.findViewById(R.id.share)
-        val removeButton: ImageView = view.findViewById(R.id.remove)
+        val moreButton: ImageView = view.findViewById(R.id.more)
+        private var isProfileStarted: Boolean = false
         val testButton: View = view.findViewById(R.id.test_button)
         val testIcon: ImageView = view.findViewById(R.id.test_icon)
 
@@ -1873,55 +1872,65 @@ class ConfigurationFragment @JvmOverloads constructor(
                 }
             }
 
-            editButton.setOnClickListener {
-                it.context.startActivity(proxyEntity.settingIntent(it.context, proxyGroup.type == GroupType.SUBSCRIPTION))
-            }
-
-            removeButton.setOnClickListener {
-                adapter?.let { adapter ->
-                    val index = adapter.configurationIdList.indexOf(proxyEntity.id)
-                    if (DataStore.confirmProfileDelete) {
-                        MaterialAlertDialogBuilder(requireContext())
-                            .setTitle(R.string.delete_confirm_prompt)
-                            .setPositiveButton(R.string.yes) { _, _ ->
-                                adapter.remove(index)
-                                undoManager.remove(index to proxyEntity)
+            val canShare = !select && proxyEntity.type != ProxyEntity.TYPE_CHAIN && proxyEntity.nekoBean == null
+            moreButton.isGone = select
+            moreButton.setOnClickListener { anchor ->
+                val popup = PopupMenu(requireContext(), anchor)
+                val editItem = popup.menu.add(0, 1, 0, R.string.edit)
+                editItem.isEnabled = !isProfileStarted
+                if (canShare) {
+                    popup.menu.add(0, 2, 1, R.string.share)
+                }
+                val deleteItem = popup.menu.add(0, 3, 2, R.string.delete)
+                deleteItem.isEnabled = !isProfileStarted
+                popup.setOnMenuItemClickListener { item ->
+                    when (item.itemId) {
+                        1 -> {
+                            anchor.context.startActivity(
+                                proxyEntity.settingIntent(anchor.context, proxyGroup.type == GroupType.SUBSCRIPTION)
+                            )
+                            true
+                        }
+                        2 -> {
+                            if (DataStore.disableBottomSheetHome) {
+                                showSharePopupMenu(anchor)
+                            } else {
+                                showShareBottomSheet()
                             }
-                            .setNegativeButton(R.string.no, null)
-                            .showBlur()
-                    } else {
-                        adapter.remove(index)
-                        undoManager.remove(index to proxyEntity)
+                            true
+                        }
+                        3 -> {
+                            adapter?.let { adapter ->
+                                val index = adapter.configurationIdList.indexOf(proxyEntity.id)
+                                if (DataStore.confirmProfileDelete) {
+                                    MaterialAlertDialogBuilder(requireContext())
+                                        .setTitle(R.string.delete_confirm_prompt)
+                                        .setPositiveButton(R.string.yes) { _, _ ->
+                                            adapter.remove(index)
+                                            undoManager.remove(index to proxyEntity)
+                                        }
+                                        .setNegativeButton(R.string.no, null)
+                                        .showBlur()
+                                } else {
+                                    adapter.remove(index)
+                                    undoManager.remove(index to proxyEntity)
+                                }
+                            }
+                            true
+                        }
+                        else -> false
                     }
                 }
+                popup.show()
             }
-
-            val selectOrChain = select || proxyEntity.type == ProxyEntity.TYPE_CHAIN
-            shareButton.isGone = selectOrChain
-            editButton.isGone = select
-            removeButton.isGone = select
-            proxyEntity.nekoBean?.apply { shareButton.isGone = true }
 
             runOnDefaultDispatcher {
                 val selected = (selectedItem?.id ?: DataStore.selectedProxy) == proxyEntity.id
                 val started = selected && DataStore.serviceState.started && DataStore.currentProfile == proxyEntity.id
-            
+
                 onMainDispatcher {
-                    editButton.isEnabled = !started
-                    removeButton.isEnabled = !started
+                    isProfileStarted = started
                     selectedView.visibility = if (selected) View.VISIBLE else View.INVISIBLE
-                
-                    if (!selectOrChain) {
-                        shareButton.isVisible = true                            
-                        shareButton.setOnClickListener { view ->
-                       
-                            if (DataStore.disableBottomSheetHome) {
-                                showSharePopupMenu(view)
-                            } else {
-                                showShareBottomSheet()
-                            }
-                        }
-                    }
                 }
             }
         }

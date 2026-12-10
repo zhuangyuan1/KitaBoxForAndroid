@@ -65,7 +65,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:nextFocusRight="@+id/edit"
+            android:nextFocusRight="@+id/more"
             android:orientation="vertical">
 
             <LinearLayout
@@ -94,42 +94,16 @@
                 </LinearLayout>
 
                 <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/edit"
+                    android:id="@+id/more"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top"
-                    android:alpha="0.55"
+                    android:alpha="0.65"
                     android:background="?selectableItemBackgroundBorderless"
                     android:contentDescription="@string/edit"
                     android:focusable="true"
                     android:padding="12.0dip"
-                    app:srcCompat="@drawable/ic_image_edit"
-                    app:tint="?colorOnSurface" />
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/share"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="top"
-                    android:alpha="0.55"
-                    android:background="?selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/share"
-                    android:focusable="true"
-                    android:padding="12.0dip"
-                    app:srcCompat="@drawable/ic_social_share"
-                    app:tint="?colorOnSurface" />
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/remove"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="top"
-                    android:alpha="0.55"
-                    android:background="?selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/delete"
-                    android:focusable="true"
-                    android:padding="12.0dip"
-                    app:srcCompat="@drawable/ic_action_delete"
+                    app:srcCompat="@drawable/ic_baseline_more_vert_24"
                     app:tint="?colorOnSurface" />
             </LinearLayout>
 

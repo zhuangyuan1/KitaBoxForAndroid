@@ -32,21 +32,9 @@
                 android:elevation="0.0dip"
                 app:blur_radius="2" />
             <View
-                android:background="@android:color/black"
+                android:background="@drawable/kita_banner_scrim"
                 android:layout_width="fill_parent"
-                android:layout_height="fill_parent"
-                android:alpha="0.2" />
-            <View
-                android:gravity="center_horizontal"
-                android:layout_gravity="center|top"
-                android:background="@drawable/uwu_bg_sin"
-                android:clickable="false"
-                android:layout_width="fill_parent"
-                android:layout_height="40.0dip"
-                android:layout_marginLeft="75.0dip"
-                android:layout_marginTop="-30.0dip"
-                android:layout_marginRight="75.0dip"
-                android:backgroundTint="?colorSurfaceContainerHigh" />
+                android:layout_height="fill_parent" />
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:gravity="center"
                 android:layout_gravity="center_vertical"
@@ -67,8 +55,8 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
                 <TextView
-                    android:textSize="30.0sp"
-                    android:textColor="?colorPrimary"
+                    android:textSize="28.0sp"
+                    android:textColor="#E6D29E"
                     android:id="@+id/title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -126,8 +114,8 @@
                     app:layout_constraintTop_toBottomOf="@+id/title2" />
                 <TextView
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleMedium"
-                    android:textSize="17.0sp"
-                    android:textColor="?colorPrimary"
+                    android:textSize="15.0sp"
+                    android:textColor="#E6D29E"
                     android:id="@+id/summary3"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -136,17 +124,7 @@
                     app:layout_constraintEnd_toEndOf="@+id/title3"
                     app:layout_constraintTop_toBottomOf="@+id/title3" />
             </androidx.constraintlayout.widget.ConstraintLayout>
-            <View
-                android:gravity="center_horizontal"
-                android:layout_gravity="bottom|center"
-                android:background="@drawable/uwu_bg_sin"
-                android:clickable="false"
-                android:layout_width="fill_parent"
-                android:layout_height="40.0dip"
-                android:layout_marginLeft="75.0dip"
-                android:layout_marginRight="75.0dip"
-                android:layout_marginBottom="-30.0dip"
-                android:backgroundTint="?colorSurfaceContainerHigh" />
+
         </com.google.android.material.card.MaterialCardView>
         <com.google.android.material.card.MaterialCardView
             android:layout_width="fill_parent"
