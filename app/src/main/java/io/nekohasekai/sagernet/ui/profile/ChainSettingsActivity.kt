@@ -255,8 +255,7 @@ class ChainSettingsActivity : ProfileSettingsActivity<ChainBean>(R.layout.uwu_co
         val profileName = binding.profileName
         val profileType = binding.profileType
         val trafficText: TextView = binding.trafficText
-        val editButton = binding.edit
-        val shareLayout = binding.share
+        val editButton = binding.more
 
         fun bind(proxyEntity: ProxyEntity) {
 
@@ -286,7 +285,6 @@ class ChainSettingsActivity : ProfileSettingsActivity<ChainBean>(R.layout.uwu_co
                 })
             }
 
-            shareLayout.isVisible = false
         }
 
     }
