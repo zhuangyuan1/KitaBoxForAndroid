@@ -14,30 +14,6 @@
             android:id="@+id/fragment_holder"
             android:layout_width="fill_parent"
             android:layout_height="fill_parent" />
-        <com.google.android.material.progressindicator.CircularProgressIndicator
-            android:id="@+id/fabProgress"
-            android:visibility="invisible"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:max="1"
-            app:indicatorColor="?colorSecondary"
-            app:layout_anchor="@+id/fab"
-            app:layout_anchorGravity="center"
-            app:layout_behavior="io.nekohasekai.sagernet.widget.FabProgressBehavior"
-            app:trackCornerRadius="@dimen/mtrl_progress_track_thickness"
-            app:trackThickness="8.0dip" />
-        <io.nekohasekai.sagernet.widget.ServiceButton
-            android:id="@+id/fab"
-            android:nextFocusDown="@+id/stats"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:backgroundTint="?colorPrimary"
-            app:elevation="0.0dip"
-            app:layout_anchor="@+id/stats"
-            app:pressedTranslationZ="6.0dip"
-            app:srcCompat="@drawable/ic_service_idle"
-            app:tint="?android:textColorPrimaryInverse"
-            style="?floatingActionButtonStyle" />
         <io.nekohasekai.sagernet.widget.StatsBar
             android:layout_gravity="bottom"
             android:id="@+id/stats"
@@ -61,6 +37,7 @@
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
                     android:textSize="14.0sp"
                     android:textColor="?android:textColorPrimaryInverse"
+                    android:fontFeatureSettings="tnum"
                     android:ellipsize="marquee"
                     android:layout_gravity="fill_horizontal"
                     android:id="@+id/tx"
@@ -72,6 +49,7 @@
                     android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
                     android:textSize="14.0sp"
                     android:textColor="?android:textColorPrimaryInverse"
+                    android:fontFeatureSettings="tnum"
                     android:ellipsize="marquee"
                     android:layout_gravity="fill_horizontal"
                     android:id="@+id/rx"
@@ -103,6 +81,30 @@
                     android:marqueeRepeatLimit="marquee_forever" />
             </LinearLayout>
         </io.nekohasekai.sagernet.widget.StatsBar>
+        <io.nekohasekai.sagernet.widget.ServiceButton
+            android:id="@+id/fab"
+            android:nextFocusDown="@+id/stats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:backgroundTint="?colorPrimary"
+            app:elevation="0.0dip"
+            app:layout_anchor="@+id/stats"
+            app:pressedTranslationZ="6.0dip"
+            app:srcCompat="@drawable/ic_service_idle"
+            app:tint="?android:textColorPrimaryInverse"
+            style="?floatingActionButtonStyle" />
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/fabProgress"
+            android:visibility="invisible"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:max="1"
+            app:indicatorColor="?colorSecondary"
+            app:layout_anchor="@+id/fab"
+            app:layout_anchorGravity="center"
+            app:layout_behavior="io.nekohasekai.sagernet.widget.FabProgressBehavior"
+            app:trackCornerRadius="@dimen/mtrl_progress_track_thickness"
+            app:trackThickness="8.0dip" />
         <com.airbnb.lottie.LottieAnimationView
             android:gravity="bottom"
             android:layout_gravity="bottom"
