@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="kita_ping_good">#3B6B4C</color>
+    <color name="kita_ping_medium">#8C6A23</color>
+    <color name="kita_ping_slow">#A8443A</color>
+</resources>
