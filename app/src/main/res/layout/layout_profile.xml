@@ -47,8 +47,7 @@
                 android:background="@drawable/kita_test_btn_bg"
                 android:clickable="true"
                 android:contentDescription="@string/connection_test"
-                android:focusable="true"
-                android:foreground="?selectableItemBackgroundBorderless">
+                android:focusable="true">
 
                 <androidx.preference.internal.PreferenceImageView
                     android:id="@+id/test_icon"

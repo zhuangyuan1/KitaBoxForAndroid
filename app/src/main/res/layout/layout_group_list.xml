@@ -153,6 +153,7 @@
                         app:tabIndicatorAnimationMode="elastic"
                         app:tabIndicatorColor="?colorPrimary"
                         app:tabIndicatorFullWidth="true"
+                        app:tabIndicatorGravity="stretch"
                         app:tabIndicatorHeight="44.0dip"
                         app:tabMode="scrollable"
                         app:tabPaddingEnd="20.0dip"
