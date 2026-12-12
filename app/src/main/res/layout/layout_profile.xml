@@ -6,14 +6,16 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginStart="16.0dip"
-    android:layout_marginTop="16.0dip"
+    android:layout_marginTop="12.0dip"
     android:layout_marginEnd="16.0dip"
     android:layout_marginBottom="0.0dip"
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="?colorCard"
     app:cardCornerRadius="14.0dip"
-    app:cardElevation="0.0dip">
+    app:cardElevation="0.0dip"
+    app:strokeColor="?attr/colorOutlineVariant"
+    app:strokeWidth="1.0dip">
 
     <LinearLayout
         android:id="@+id/selected_view"
@@ -38,27 +40,23 @@
 
             <FrameLayout
                 android:id="@+id/test_button"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="10.0dip"
-                android:layout_marginEnd="5.0dip"
+                android:layout_width="38.0dip"
+                android:layout_height="38.0dip"
+                android:layout_marginStart="12.0dip"
+                android:layout_marginEnd="4.0dip"
+                android:background="@drawable/kita_test_btn_bg"
                 android:clickable="true"
                 android:contentDescription="@string/connection_test"
                 android:focusable="true"
                 android:foreground="?selectableItemBackgroundBorderless">
 
-                <com.neko.widget.DynamicShapeImageView
-                    android:layout_width="45.0dip"
-                    android:layout_height="45.0dip"
-                    android:scaleType="centerCrop" />
-
                 <androidx.preference.internal.PreferenceImageView
                     android:id="@+id/test_icon"
-                    android:layout_width="25.0dip"
-                    android:layout_height="25.0dip"
+                    android:layout_width="20.0dip"
+                    android:layout_height="20.0dip"
                     android:layout_gravity="center"
                     android:src="@drawable/ic_profile_urltest"
-                    android:tint="?colorIcon" />
+                    android:tint="?attr/colorPrimary" />
             </FrameLayout>
         </com.neko.widget.LayoutOff>
 
@@ -81,8 +79,8 @@
                     android:layout_weight="1.0"
                     android:gravity="center_vertical"
                     android:paddingStart="12.0dip"
-                    android:paddingTop="8.0dip"
-                    android:paddingBottom="8.0dip">
+                    android:paddingTop="10.0dip"
+                    android:paddingBottom="4.0dip">
 
                     <TextView
                         android:id="@+id/profile_name"
@@ -146,8 +144,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:paddingStart="12.0dip"
-                android:paddingEnd="8.0dip"
-                android:paddingBottom="12.0dip">
+                android:paddingEnd="12.0dip"
+                android:paddingBottom="10.0dip">
 
                 <TextView
                     android:id="@+id/profile_type"

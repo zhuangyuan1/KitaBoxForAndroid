@@ -213,7 +213,7 @@
             android:key="disable_particles_sheet"
             android:title="@string/disable_particles_title"
             android:summary="@string/disable_particles_sheet_summary"
-            android:defaultValue="false"
+            android:defaultValue="true"
             app:icon="@drawable/ic_toggle_switch" />
 
         <Preference
@@ -250,7 +250,7 @@
             android:key="disable_particles_pref"
             android:title="@string/disable_particles_title"
             android:summary="@string/disable_particles_pref_summary"
-            android:defaultValue="false"
+            android:defaultValue="true"
             app:dependency="show_banner_preference"
             app:icon="@drawable/ic_toggle_switch" />
 
@@ -288,7 +288,7 @@
              app:key="profile_banner_shape"
              app:title="@string/profile_shape_title"
              app:summary="%s"
-             app:defaultValue="uwu_shape_cookie"
+             app:defaultValue="uwu_shape_circle"
              app:entries="@array/shape_entries"
              app:entryValues="@array/shape_values"
              app:icon="@drawable/ic_shape_outline" />
@@ -353,7 +353,7 @@
              app:key="preference_icon_shape"
              app:title="@string/preference_shape_title"
              app:summary="%s"
-             app:defaultValue="uwu_shape_cookie"
+             app:defaultValue="uwu_shape_circle"
              app:entries="@array/shape_entries"
              app:entryValues="@array/shape_values"
              app:icon="@drawable/ic_shape_outline" />

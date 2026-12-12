@@ -14,8 +14,8 @@
         <item name="android:homeAsUpIndicator">@drawable/baseline_arrow_back_24</item>
         <item name="android:statusBarColor">?colorPrimary</item>
         <item name="android:navigationBarColor">?colorPrimary</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
         <item name="accentOrTextPrimary">?colorPrimary</item>
         <item name="accentOrTextSecondary">?colorAccent</item>
         <item name="actionBarPopupTheme">@style/AppTheme.PopupOverlay</item>

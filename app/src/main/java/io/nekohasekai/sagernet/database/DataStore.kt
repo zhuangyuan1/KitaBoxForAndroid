@@ -115,12 +115,12 @@ object DataStore : OnPreferenceDataStoreChangeListener {
     var customProfileName by configurationStore.string("custom_profile_name") { "" }
     var appFont by configurationStore.string("app_font_pref") { "ibm_plex_sans" }
     var fontSize by configurationStore.int("app_font_scale") { 100 }
-    var profileBannerShape by configurationStore.string("profile_banner_shape") { "uwu_shape_cookie" }
-    var preferenceIconShape by configurationStore.string("preference_icon_shape") { "uwu_shape_cookie" }
+    var profileBannerShape by configurationStore.string("profile_banner_shape") { "uwu_shape_circle" }
+    var preferenceIconShape by configurationStore.string("preference_icon_shape") { "uwu_shape_circle" }
     var disableBottomSheet by configurationStore.boolean("disable_bottom_sheet") {false}
     var disableBottomSheetHome by configurationStore.boolean("disable_bottom_sheet_home") {false}
-    var disableParticlesSheet by configurationStore.boolean("disable_particles_sheet") { false }
-    var disableParticlesPref by configurationStore.boolean("disable_particles_pref") { false }
+    var disableParticlesSheet by configurationStore.boolean("disable_particles_sheet") { true }
+    var disableParticlesPref by configurationStore.boolean("disable_particles_pref") { true }
 
     var appTLSVersion by configurationStore.string(Key.APP_TLS_VERSION)
     var enableClashAPI by configurationStore.boolean(Key.ENABLE_CLASH_API)
