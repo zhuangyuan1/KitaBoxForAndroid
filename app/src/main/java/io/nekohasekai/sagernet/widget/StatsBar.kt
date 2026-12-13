@@ -1,10 +1,12 @@
 package io.nekohasekai.sagernet.widget
 
+import android.animation.ValueAnimator
 import android.annotation.SuppressLint
 import android.content.Context
 import android.text.format.Formatter
 import android.util.AttributeSet
 import android.view.View
+import android.view.animation.DecelerateInterpolator
 import android.widget.TextView
 import androidx.appcompat.widget.TooltipCompat
 import androidx.coordinatorlayout.widget.CoordinatorLayout
@@ -17,7 +19,9 @@ import io.nekohasekai.sagernet.bg.BaseService
 import io.nekohasekai.sagernet.database.DataStore
 import io.nekohasekai.sagernet.ktx.*
 import io.nekohasekai.sagernet.ui.MainActivity
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -33,6 +37,13 @@ class StatsBar @JvmOverloads constructor(
     private lateinit var txText: TextView
     private lateinit var rxText: TextView
     private lateinit var behavior: YourBehavior
+
+    private var stateJob: Job? = null
+    private var testJob: Job? = null
+    private var ipJob: Job? = null
+    private var speedAnimator: ValueAnimator? = null
+    private var displayedTxRate: Long = 0L
+    private var displayedRxRate: Long = 0L
 
     var allowShow = true
 
@@ -79,14 +90,55 @@ class StatsBar @JvmOverloads constructor(
         super.setOnClickListener(l)
     }
 
-    private fun setStatus(text: CharSequence) {
+    override fun onDetachedFromWindow() {
+        stateJob?.cancel()
+        stateJob = null
+        testJob?.cancel()
+        testJob = null
+        ipJob?.cancel()
+        ipJob = null
+        speedAnimator?.cancel()
+        speedAnimator = null
+        if (this::statusText.isInitialized) {
+            statusText.animate().cancel()
+        }
+        super.onDetachedFromWindow()
+    }
+
+    private fun setStatus(text: CharSequence, animate: Boolean = true) {
+        if (!this::statusText.isInitialized) return
+        val changed = statusText.text?.toString() != text.toString()
         statusText.text = text
         TooltipCompat.setTooltipText(this, text)
+        if (changed && animate && KitaMotion.animationsEnabled(context)) {
+            statusText.animate().cancel()
+            val offsetPx = 3f * resources.displayMetrics.density
+            statusText.alpha = 0.35f
+            statusText.translationY = offsetPx
+            statusText.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setDuration(KitaMotion.scaledDuration(context, KitaMotion.DURATION_FAST))
+                .setInterpolator(KitaMotion.EMPHASIZED_INTERPOLATOR)
+                .start()
+        } else {
+            statusText.animate().cancel()
+            statusText.alpha = 1f
+            statusText.translationY = 0f
+        }
     }
 
     fun changeState(state: BaseService.State) {
         val activity = context as? LifecycleOwner ?: return
-        activity.lifecycleScope.launch(Dispatchers.Main) {
+        stateJob?.cancel()
+        if (state != BaseService.State.Connected) {
+            testJob?.cancel()
+            testJob = null
+            ipJob?.cancel()
+            ipJob = null
+            isEnabled = true
+        }
+        stateJob = activity.lifecycleScope.launch(Dispatchers.Main) {
             delay(100L)
             when (state) {
                 BaseService.State.Connected -> {
@@ -94,8 +146,10 @@ class StatsBar @JvmOverloads constructor(
                     allowShow = true
                     performShow()
                     setStatus(context.getText(R.string.vpn_connected))
-                    ipStatusText.visibility = View.GONE
-                    ipStatusText.text = ""
+                    if (this@StatsBar::ipStatusText.isInitialized) {
+                        ipStatusText.visibility = View.GONE
+                        ipStatusText.text = ""
+                    }
                 }
 
                 else -> {
@@ -103,8 +157,10 @@ class StatsBar @JvmOverloads constructor(
                     allowShow = false
                     performHide()
                     updateSpeed(0, 0)
-                    ipStatusText.visibility = View.GONE
-                    ipStatusText.text = ""
+                    if (this@StatsBar::ipStatusText.isInitialized) {
+                        ipStatusText.visibility = View.GONE
+                        ipStatusText.text = ""
+                    }
                     setStatus(
                         context.getText(
                             when (state) {
@@ -120,7 +176,8 @@ class StatsBar @JvmOverloads constructor(
     }
 
     @SuppressLint("SetTextI18n")
-    fun updateSpeed(txRate: Long, rxRate: Long) {
+    private fun renderSpeed(txRate: Long, rxRate: Long) {
+        if (!this::txText.isInitialized || !this::rxText.isInitialized) return
         txText.text = "▲  ${
             context.getString(
                 R.string.speed, Formatter.formatFileSize(context, txRate)
@@ -131,6 +188,40 @@ class StatsBar @JvmOverloads constructor(
                 R.string.speed, Formatter.formatFileSize(context, rxRate)
             )
         }"
+    }
+
+    fun updateSpeed(txRate: Long, rxRate: Long) {
+        if (!this::txText.isInitialized || !this::rxText.isInitialized) return
+        speedAnimator?.cancel()
+        speedAnimator = null
+
+        val targetTx = txRate.coerceAtLeast(0L)
+        val targetRx = rxRate.coerceAtLeast(0L)
+
+        // Snap immediately when resetting to 0 or when animations are disabled / unchanged
+        if ((targetTx == 0L && targetRx == 0L) ||
+            !KitaMotion.animationsEnabled(context) ||
+            (displayedTxRate == targetTx && displayedRxRate == targetRx)
+        ) {
+            displayedTxRate = targetTx
+            displayedRxRate = targetRx
+            renderSpeed(targetTx, targetRx)
+            return
+        }
+
+        val startTx = displayedTxRate
+        val startRx = displayedRxRate
+        speedAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = KitaMotion.scaledDuration(context, KitaMotion.DURATION_SPEED_SMOOTH)
+            interpolator = DecelerateInterpolator()
+            addUpdateListener { anim ->
+                val f = anim.animatedValue as Float
+                displayedTxRate = startTx + ((targetTx - startTx) * f).toLong()
+                displayedRxRate = startRx + ((targetRx - startRx) * f).toLong()
+                renderSpeed(displayedTxRate, displayedRxRate)
+            }
+            start()
+        }
     }
 
     private fun getFlagEmoji(countryCode: String): String {
@@ -154,9 +245,12 @@ class StatsBar @JvmOverloads constructor(
                 connection.requestMethod = "GET"
                 connection.connectTimeout = 5000
                 connection.readTimeout = 5000
-                
-                connection.setRequestProperty("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36")
-                
+
+                connection.setRequestProperty(
+                    "User-Agent",
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+                )
+
                 val response = connection.inputStream.bufferedReader().use { it.readText() }
 
                 var ip = ""
@@ -176,6 +270,8 @@ class StatsBar @JvmOverloads constructor(
                 } else {
                     context.getString(R.string.ip_info_failed)
                 }
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 e.printStackTrace()
                 context.getString(R.string.ip_info_failed)
@@ -184,14 +280,20 @@ class StatsBar @JvmOverloads constructor(
     }
 
     fun testConnection() {
-        val activity = context as MainActivity
+        val activity = context as? MainActivity ?: return
+        if (!DataStore.serviceState.connected) return
+
+        testJob?.cancel()
+        ipJob?.cancel()
+        ipJob = null
+
         isEnabled = false
         setStatus(app.getText(R.string.connection_test_testing))
 
         ipStatusText.visibility = View.GONE
         ipStatusText.text = ""
 
-        runOnDefaultDispatcher {
+        testJob = activity.lifecycleScope.launch(Dispatchers.Default) {
             try {
                 val elapsed = activity.urlTest()
                 val latencyResult = app.getString(
@@ -202,13 +304,16 @@ class StatsBar @JvmOverloads constructor(
                     }, elapsed
                 )
 
-                onMainDispatcher {
+                withContext(Dispatchers.Main) {
                     isEnabled = true
+                    if (!DataStore.serviceState.connected) return@withContext
                     setStatus(latencyResult)
 
                     if (DataStore.connectionTestWithIp) {
-                        activity.lifecycleScope.launch {
+                        ipJob?.cancel()
+                        ipJob = activity.lifecycleScope.launch {
                             val ipInfo = getPublicIpInfo()
+                            if (!DataStore.serviceState.connected) return@launch
 
                             if (DataStore.showIpInTwoLine) {
                                 ipStatusText.text = ipInfo
@@ -220,12 +325,14 @@ class StatsBar @JvmOverloads constructor(
                         }
                     }
                 }
-
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Logs.w(e.toString())
-                onMainDispatcher {
+                withContext(Dispatchers.Main) {
                     isEnabled = true
-                    setStatus(app.getText(R.string.connection_test_testing))
+                    if (!DataStore.serviceState.connected) return@withContext
+                    setStatus(context.getText(R.string.vpn_connected))
                     ipStatusText.visibility = View.GONE
                     ipStatusText.text = ""
                     activity.snackbar(

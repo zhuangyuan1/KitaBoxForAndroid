@@ -1330,7 +1330,7 @@ class ConfigurationFragment @JvmOverloads constructor(
 
             override fun onViewRecycled(holder: ConfigurationHolder) {
                 super.onViewRecycled(holder)
-                holder.clearTestAnimation()
+                holder.clearMotionState()
             }
 
             override fun getItemCount(): Int {
@@ -1605,8 +1605,21 @@ class ConfigurationFragment @JvmOverloads constructor(
         val testIcon: ImageView = view.findViewById(R.id.test_icon)
 
         private var boundProfileId: Long = -1L
+        private var lastSelectedState: Boolean? = null
         private var testAnimState: Int = 0 // 0 = idle, 1 = testing, 2 = landing
         private var testAnimator: Animator? = null
+
+        init {
+            KitaMotion.attachPressScale(view, pressedScale = 0.985f)
+        }
+
+        fun clearMotionState() {
+            clearTestAnimation()
+            KitaMotion.resetPressScale(view)
+            KitaMotion.resetSelectedFade(selectedView)
+            lastSelectedState = null
+            boundProfileId = -1L
+        }
     
         private val TAG_SHEET_DEFAULT = "DEFAULT_BANNER_SHEET"
 
@@ -1757,6 +1770,11 @@ class ConfigurationFragment @JvmOverloads constructor(
         fun bind(proxyEntity: ProxyEntity, trafficData: TrafficData? = null) {
             val pf = parentFragment as? ConfigurationFragment ?: return
 
+            val isSameProfile = boundProfileId == proxyEntity.id
+            if (!isSameProfile) {
+                KitaMotion.resetPressScale(view)
+                lastSelectedState = null
+            }
             entity = proxyEntity
             currentName = proxyEntity.displayName() ?: ""
 
@@ -1774,7 +1792,10 @@ class ConfigurationFragment @JvmOverloads constructor(
                             lastSelected = DataStore.selectedProxy
                             DataStore.selectedProxy = proxyEntity.id
                             onMainDispatcher {
-                                selectedView.visibility = View.VISIBLE
+                                if (boundProfileId == proxyEntity.id) {
+                                    lastSelectedState = true
+                                    KitaMotion.setSelectedFade(selectedView, selected = true, animate = true)
+                                }
                             }
                         }
 
@@ -1924,13 +1945,17 @@ class ConfigurationFragment @JvmOverloads constructor(
                 popup.show()
             }
 
+            val targetProfileId = proxyEntity.id
             runOnDefaultDispatcher {
-                val selected = (selectedItem?.id ?: DataStore.selectedProxy) == proxyEntity.id
-                val started = selected && DataStore.serviceState.started && DataStore.currentProfile == proxyEntity.id
+                val selected = (selectedItem?.id ?: DataStore.selectedProxy) == targetProfileId
+                val started = selected && DataStore.serviceState.started && DataStore.currentProfile == targetProfileId
 
                 onMainDispatcher {
+                    if (boundProfileId != targetProfileId) return@onMainDispatcher
                     isProfileStarted = started
-                    selectedView.visibility = if (selected) View.VISIBLE else View.INVISIBLE
+                    val shouldAnimate = isSameProfile && lastSelectedState != null && lastSelectedState != selected
+                    lastSelectedState = selected
+                    KitaMotion.setSelectedFade(selectedView, selected = selected, animate = shouldAnimate)
                 }
             }
         }
