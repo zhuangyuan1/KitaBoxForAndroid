@@ -399,10 +399,12 @@ class MainActivity : ThemedActivity(),
 
         val transaction = supportFragmentManager.beginTransaction()
 
-        if (reverseAnim) {
-            transaction.setCustomAnimations(R.anim.slide_in_left, R.anim.slide_out_right)
-        } else {
-            transaction.setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left)
+        if (KitaMotion.animationsEnabled(this)) {
+            if (reverseAnim) {
+                transaction.setCustomAnimations(R.anim.kita_frag_enter_back, R.anim.kita_frag_exit_back)
+            } else {
+                transaction.setCustomAnimations(R.anim.kita_frag_enter_forward, R.anim.kita_frag_exit_forward)
+            }
         }
 
         transaction.replace(R.id.fragment_holder, fragment)

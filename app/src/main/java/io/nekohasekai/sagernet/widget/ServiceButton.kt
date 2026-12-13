@@ -5,6 +5,7 @@ import android.animation.ValueAnimator
 import android.content.Context
 import android.os.Build
 import android.util.AttributeSet
+import android.view.HapticFeedbackConstants
 import android.view.PointerIcon
 import android.view.View
 import android.view.animation.DecelerateInterpolator
@@ -17,8 +18,10 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.progressindicator.BaseProgressIndicator
 import io.nekohasekai.sagernet.R
 import io.nekohasekai.sagernet.bg.BaseService
+import io.nekohasekai.sagernet.ktx.KitaMotion
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 class ServiceButton @JvmOverloads constructor(
     context: Context,
@@ -43,6 +46,12 @@ class ServiceButton @JvmOverloads constructor(
     init {
         setMaxImageSize((34f * resources.displayMetrics.density).toInt())
         setImageResource(R.drawable.ic_service_volleyball)
+        KitaMotion.attachPressScale(this, pressedScale = 0.92f)
+    }
+
+    override fun performClick(): Boolean {
+        performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        return super.performClick()
     }
 
     fun initProgress(progress: BaseProgressIndicator<*>) {
@@ -59,6 +68,7 @@ class ServiceButton @JvmOverloads constructor(
 
     private fun hideProgress() {
         delayedAnimation?.cancel()
+        delayedAnimation = null
         if (::progress.isInitialized) progress.hide()
     }
 
@@ -79,6 +89,8 @@ class ServiceButton @JvmOverloads constructor(
     }
 
     override fun onDetachedFromWindow() {
+        delayedAnimation?.cancel()
+        delayedAnimation = null
         spinAnimator?.cancel()
         spinAnimator = null
         stopCoastAnimator?.cancel()
@@ -87,6 +99,8 @@ class ServiceButton @JvmOverloads constructor(
         liftAnimator = null
         progressLiftAnimator?.cancel()
         progressLiftAnimator = null
+        animate().cancel()
+        KitaMotion.resetPressScale(this)
         super.onDetachedFromWindow()
     }
 
@@ -94,22 +108,23 @@ class ServiceButton @JvmOverloads constructor(
         val targetY = if (lifted) liftOffsetPx else 0f
         liftAnimator?.cancel()
         progressLiftAnimator?.cancel()
-        if (!animate) {
+        if (!animate || !KitaMotion.animationsEnabled(context)) {
             translationY = targetY
             if (::progress.isInitialized) progress.translationY = targetY
             return
         }
+        val durationMs = KitaMotion.scaledDuration(context, KitaMotion.DURATION_EMPHASIZED)
         liftAnimator = ObjectAnimator.ofFloat(this, View.TRANSLATION_Y, translationY, targetY).apply {
-            duration = 300L
-            interpolator = DecelerateInterpolator()
+            duration = durationMs
+            interpolator = KitaMotion.EMPHASIZED_INTERPOLATOR
             start()
         }
         if (::progress.isInitialized) {
             progressLiftAnimator = ObjectAnimator.ofFloat(
                 progress, View.TRANSLATION_Y, progress.translationY, targetY
             ).apply {
-                duration = 300L
-                interpolator = DecelerateInterpolator()
+                duration = durationMs
+                interpolator = KitaMotion.EMPHASIZED_INTERPOLATOR
                 start()
             }
         }
@@ -118,10 +133,15 @@ class ServiceButton @JvmOverloads constructor(
     private fun startSpinning() {
         stopCoastAnimator?.cancel()
         stopCoastAnimator = null
+        if (!KitaMotion.animationsEnabled(context)) {
+            spinAnimator?.cancel()
+            spinAnimator = null
+            return
+        }
         if (spinAnimator?.isRunning == true) return
         val startAngle = ((rotation % 360f) + 360f) % 360f
         spinAnimator = ObjectAnimator.ofFloat(this, View.ROTATION, startAngle, startAngle + 360f).apply {
-            duration = 4200L
+            duration = KitaMotion.scaledDuration(context, 4200L)
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.RESTART
             interpolator = LinearInterpolator()
@@ -135,10 +155,10 @@ class ServiceButton @JvmOverloads constructor(
         spinAnimator = null
         stopCoastAnimator?.cancel()
         stopCoastAnimator = null
-        if (animate && wasSpinning) {
+        if (animate && wasSpinning && KitaMotion.animationsEnabled(context)) {
             val current = rotation
             stopCoastAnimator = ObjectAnimator.ofFloat(this, View.ROTATION, current, current + 24f).apply {
-                duration = 320L
+                duration = KitaMotion.scaledDuration(context, 320L)
                 interpolator = DecelerateInterpolator()
                 start()
             }
@@ -146,11 +166,10 @@ class ServiceButton @JvmOverloads constructor(
     }
 
     fun changeState(state: BaseService.State, previousState: BaseService.State, animate: Boolean) {
-        setImageResource(R.drawable.ic_service_volleyball)
         when (state) {
             BaseService.State.Connecting -> {
                 hideProgress()
-                delayedAnimation = (context as LifecycleOwner).lifecycleScope.launchWhenStarted {
+                delayedAnimation = (context as? LifecycleOwner)?.lifecycleScope?.launch {
                     delay(context.resources.getInteger(android.R.integer.config_mediumAnimTime) + 1000L)
                     if (::progress.isInitialized) {
                         progress.isIndeterminate = true
@@ -163,10 +182,22 @@ class ServiceButton @JvmOverloads constructor(
             }
             BaseService.State.Connected -> {
                 delayedAnimation?.cancel()
+                delayedAnimation = null
                 if (::progress.isInitialized) progress.setProgressCompat(1, true)
                 shouldSpin = true
                 animateLift(lifted = true, animate = animate)
                 startSpinning()
+                if (animate && previousState == BaseService.State.Connecting && KitaMotion.animationsEnabled(context)) {
+                    KitaMotion.resetPressScale(this)
+                    scaleX = 0.95f
+                    scaleY = 0.95f
+                    animate()
+                        .scaleX(1.0f)
+                        .scaleY(1.0f)
+                        .setDuration(KitaMotion.scaledDuration(context, KitaMotion.DURATION_NORMAL))
+                        .setInterpolator(KitaMotion.EMPHASIZED_INTERPOLATOR)
+                        .start()
+                }
             }
             BaseService.State.Stopping -> {
                 hideProgress()
