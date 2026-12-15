@@ -13,6 +13,7 @@ import android.view.animation.LinearInterpolator
 import androidx.appcompat.widget.TooltipCompat
 import androidx.dynamicanimation.animation.DynamicAnimation
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.progressindicator.BaseProgressIndicator
@@ -113,9 +114,8 @@ class ServiceButton @JvmOverloads constructor(
             if (::progress.isInitialized) progress.translationY = targetY
             return
         }
-        val durationMs = KitaMotion.scaledDuration(context, KitaMotion.DURATION_EMPHASIZED)
         liftAnimator = ObjectAnimator.ofFloat(this, View.TRANSLATION_Y, translationY, targetY).apply {
-            duration = durationMs
+            duration = KitaMotion.DURATION_EMPHASIZED
             interpolator = KitaMotion.EMPHASIZED_INTERPOLATOR
             start()
         }
@@ -123,7 +123,7 @@ class ServiceButton @JvmOverloads constructor(
             progressLiftAnimator = ObjectAnimator.ofFloat(
                 progress, View.TRANSLATION_Y, progress.translationY, targetY
             ).apply {
-                duration = durationMs
+                duration = KitaMotion.DURATION_EMPHASIZED
                 interpolator = KitaMotion.EMPHASIZED_INTERPOLATOR
                 start()
             }
@@ -141,7 +141,7 @@ class ServiceButton @JvmOverloads constructor(
         if (spinAnimator?.isRunning == true) return
         val startAngle = ((rotation % 360f) + 360f) % 360f
         spinAnimator = ObjectAnimator.ofFloat(this, View.ROTATION, startAngle, startAngle + 360f).apply {
-            duration = KitaMotion.scaledDuration(context, 4200L)
+            duration = 4200L
             repeatCount = ValueAnimator.INFINITE
             repeatMode = ValueAnimator.RESTART
             interpolator = LinearInterpolator()
@@ -158,7 +158,7 @@ class ServiceButton @JvmOverloads constructor(
         if (animate && wasSpinning && KitaMotion.animationsEnabled(context)) {
             val current = rotation
             stopCoastAnimator = ObjectAnimator.ofFloat(this, View.ROTATION, current, current + 24f).apply {
-                duration = KitaMotion.scaledDuration(context, 320L)
+                duration = 320L
                 interpolator = DecelerateInterpolator()
                 start()
             }
@@ -169,7 +169,8 @@ class ServiceButton @JvmOverloads constructor(
         when (state) {
             BaseService.State.Connecting -> {
                 hideProgress()
-                delayedAnimation = (context as? LifecycleOwner)?.lifecycleScope?.launch {
+                val owner = findViewTreeLifecycleOwner() ?: (context as? LifecycleOwner)
+                delayedAnimation = owner?.lifecycleScope?.launch {
                     delay(context.resources.getInteger(android.R.integer.config_mediumAnimTime) + 1000L)
                     if (::progress.isInitialized) {
                         progress.isIndeterminate = true
@@ -194,7 +195,7 @@ class ServiceButton @JvmOverloads constructor(
                     animate()
                         .scaleX(1.0f)
                         .scaleY(1.0f)
-                        .setDuration(KitaMotion.scaledDuration(context, KitaMotion.DURATION_NORMAL))
+                        .setDuration(KitaMotion.DURATION_NORMAL)
                         .setInterpolator(KitaMotion.EMPHASIZED_INTERPOLATOR)
                         .start()
                 }

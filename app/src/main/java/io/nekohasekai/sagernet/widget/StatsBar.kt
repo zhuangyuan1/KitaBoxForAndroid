@@ -11,6 +11,7 @@ import android.widget.TextView
 import androidx.appcompat.widget.TooltipCompat
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomappbar.BottomAppBar
 import com.neko.marquee.text.AutoMarqueeTextView
@@ -22,6 +23,7 @@ import io.nekohasekai.sagernet.ui.MainActivity
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -118,7 +120,7 @@ class StatsBar @JvmOverloads constructor(
             statusText.animate()
                 .alpha(1f)
                 .translationY(0f)
-                .setDuration(KitaMotion.scaledDuration(context, KitaMotion.DURATION_FAST))
+                .setDuration(KitaMotion.DURATION_FAST)
                 .setInterpolator(KitaMotion.EMPHASIZED_INTERPOLATOR)
                 .start()
         } else {
@@ -129,7 +131,7 @@ class StatsBar @JvmOverloads constructor(
     }
 
     fun changeState(state: BaseService.State) {
-        val activity = context as? LifecycleOwner ?: return
+        val owner = findViewTreeLifecycleOwner() ?: (context as? LifecycleOwner) ?: return
         stateJob?.cancel()
         if (state != BaseService.State.Connected) {
             testJob?.cancel()
@@ -138,7 +140,7 @@ class StatsBar @JvmOverloads constructor(
             ipJob = null
             isEnabled = true
         }
-        stateJob = activity.lifecycleScope.launch(Dispatchers.Main) {
+        stateJob = owner.lifecycleScope.launch(Dispatchers.Main) {
             delay(100L)
             when (state) {
                 BaseService.State.Connected -> {
@@ -212,7 +214,7 @@ class StatsBar @JvmOverloads constructor(
         val startTx = displayedTxRate
         val startRx = displayedRxRate
         speedAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = KitaMotion.scaledDuration(context, KitaMotion.DURATION_SPEED_SMOOTH)
+            duration = KitaMotion.DURATION_SPEED_SMOOTH
             interpolator = DecelerateInterpolator()
             addUpdateListener { anim ->
                 val f = anim.animatedValue as Float
@@ -239,17 +241,18 @@ class StatsBar @JvmOverloads constructor(
 
     private suspend fun getPublicIpInfo(): String {
         return withContext(Dispatchers.IO) {
+            var connection: HttpURLConnection? = null
             try {
                 val url = URL("https://speed.cloudflare.com/cdn-cgi/trace")
-                val connection = url.openConnection() as HttpURLConnection
-                connection.requestMethod = "GET"
-                connection.connectTimeout = 5000
-                connection.readTimeout = 5000
-
-                connection.setRequestProperty(
-                    "User-Agent",
-                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
-                )
+                connection = (url.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "GET"
+                    connectTimeout = 5000
+                    readTimeout = 5000
+                    setRequestProperty(
+                        "User-Agent",
+                        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Safari/537.36"
+                    )
+                }
 
                 val response = connection.inputStream.bufferedReader().use { it.readText() }
 
@@ -275,6 +278,8 @@ class StatsBar @JvmOverloads constructor(
             } catch (e: Exception) {
                 e.printStackTrace()
                 context.getString(R.string.ip_info_failed)
+            } finally {
+                connection?.disconnect()
             }
         }
     }
@@ -290,8 +295,10 @@ class StatsBar @JvmOverloads constructor(
         isEnabled = false
         setStatus(app.getText(R.string.connection_test_testing))
 
-        ipStatusText.visibility = View.GONE
-        ipStatusText.text = ""
+        if (this::ipStatusText.isInitialized) {
+            ipStatusText.visibility = View.GONE
+            ipStatusText.text = ""
+        }
 
         testJob = activity.lifecycleScope.launch(Dispatchers.Default) {
             try {
@@ -315,17 +322,22 @@ class StatsBar @JvmOverloads constructor(
                             val ipInfo = getPublicIpInfo()
                             if (!DataStore.serviceState.connected) return@launch
 
-                            if (DataStore.showIpInTwoLine) {
+                            if (DataStore.showIpInTwoLine && this@StatsBar::ipStatusText.isInitialized) {
                                 ipStatusText.text = ipInfo
                                 ipStatusText.visibility = View.VISIBLE
                             } else {
                                 setStatus("$latencyResult • $ipInfo")
-                                ipStatusText.visibility = View.GONE
+                                if (this@StatsBar::ipStatusText.isInitialized) {
+                                    ipStatusText.visibility = View.GONE
+                                }
                             }
                         }
                     }
                 }
             } catch (e: CancellationException) {
+                withContext(NonCancellable + Dispatchers.Main) {
+                    isEnabled = true
+                }
                 throw e
             } catch (e: Exception) {
                 Logs.w(e.toString())
@@ -333,8 +345,10 @@ class StatsBar @JvmOverloads constructor(
                     isEnabled = true
                     if (!DataStore.serviceState.connected) return@withContext
                     setStatus(context.getText(R.string.vpn_connected))
-                    ipStatusText.visibility = View.GONE
-                    ipStatusText.text = ""
+                    if (this@StatsBar::ipStatusText.isInitialized) {
+                        ipStatusText.visibility = View.GONE
+                        ipStatusText.text = ""
+                    }
                     activity.snackbar(
                         app.getString(
                             R.string.connection_test_error, e.readableMessage

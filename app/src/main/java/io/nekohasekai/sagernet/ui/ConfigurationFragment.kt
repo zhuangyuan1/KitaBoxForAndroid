@@ -1333,6 +1333,16 @@ class ConfigurationFragment @JvmOverloads constructor(
                 holder.clearMotionState()
             }
 
+            override fun onViewDetachedFromWindow(holder: ConfigurationHolder) {
+                super.onViewDetachedFromWindow(holder)
+                holder.pauseDetachedAnimations()
+            }
+
+            override fun onViewAttachedToWindow(holder: ConfigurationHolder) {
+                super.onViewAttachedToWindow(holder)
+                holder.resumeAttachedAnimations()
+            }
+
             override fun getItemCount(): Int {
                 return configurationIdList.size
             }
@@ -1618,7 +1628,19 @@ class ConfigurationFragment @JvmOverloads constructor(
             KitaMotion.resetPressScale(view)
             KitaMotion.resetSelectedFade(selectedView)
             lastSelectedState = null
+            isProfileStarted = false
             boundProfileId = -1L
+        }
+
+        fun pauseDetachedAnimations() {
+            clearTestAnimation()
+            KitaMotion.resetPressScale(view)
+        }
+
+        fun resumeAttachedAnimations() {
+            if (boundProfileId != -1L && testingProfileIds.contains(boundProfileId)) {
+                updateTestIconAnimation(boundProfileId, isTesting = true, animateTransition = false)
+            }
         }
     
         private val TAG_SHEET_DEFAULT = "DEFAULT_BANNER_SHEET"
@@ -1774,6 +1796,7 @@ class ConfigurationFragment @JvmOverloads constructor(
             if (!isSameProfile) {
                 KitaMotion.resetPressScale(view)
                 lastSelectedState = null
+                isProfileStarted = false
             }
             entity = proxyEntity
             currentName = proxyEntity.displayName() ?: ""
@@ -1922,19 +1945,24 @@ class ConfigurationFragment @JvmOverloads constructor(
                         }
                         3 -> {
                             adapter?.let { adapter ->
-                                val index = adapter.configurationIdList.indexOf(proxyEntity.id)
                                 if (DataStore.confirmProfileDelete) {
                                     MaterialAlertDialogBuilder(requireContext())
                                         .setTitle(R.string.delete_confirm_prompt)
                                         .setPositiveButton(R.string.yes) { _, _ ->
-                                            adapter.remove(index)
-                                            undoManager.remove(index to proxyEntity)
+                                            val currentIndex = adapter.configurationIdList.indexOf(proxyEntity.id)
+                                            if (currentIndex >= 0) {
+                                                adapter.remove(currentIndex)
+                                                undoManager.remove(currentIndex to proxyEntity)
+                                            }
                                         }
                                         .setNegativeButton(R.string.no, null)
                                         .showBlur()
                                 } else {
-                                    adapter.remove(index)
-                                    undoManager.remove(index to proxyEntity)
+                                    val currentIndex = adapter.configurationIdList.indexOf(proxyEntity.id)
+                                    if (currentIndex >= 0) {
+                                        adapter.remove(currentIndex)
+                                        undoManager.remove(currentIndex to proxyEntity)
+                                    }
                                 }
                             }
                             true

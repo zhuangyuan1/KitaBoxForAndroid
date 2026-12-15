@@ -256,9 +256,11 @@ class ChainSettingsActivity : ProfileSettingsActivity<ChainBean>(R.layout.uwu_co
         val profileType = binding.profileType
         val trafficText: TextView = binding.trafficText
         val editButton = binding.more
+        val testButton = binding.testButton
 
         fun bind(proxyEntity: ProxyEntity) {
 
+            testButton.isVisible = false
             profileName.text = proxyEntity.displayName()
             profileType.text = proxyEntity.displayType()
             profileType.setTextColor(getProtocolColor(proxyEntity.type))
@@ -267,6 +269,7 @@ class ChainSettingsActivity : ProfileSettingsActivity<ChainBean>(R.layout.uwu_co
             val tx = proxyEntity.tx
 
             val showTraffic = rx + tx != 0L
+            (trafficText.parent as? View)?.isVisible = showTraffic
             trafficText.isVisible = showTraffic
             if (showTraffic) {
                 trafficText.text = itemView.context.getString(

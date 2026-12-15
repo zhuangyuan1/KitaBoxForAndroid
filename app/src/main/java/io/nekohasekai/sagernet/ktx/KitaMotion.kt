@@ -10,7 +10,7 @@ import android.view.animation.PathInterpolator
 import androidx.dynamicanimation.animation.DynamicAnimation
 import androidx.dynamicanimation.animation.SpringAnimation
 import androidx.dynamicanimation.animation.SpringForce
-import java.util.WeakHashMap
+import io.nekohasekai.sagernet.R
 
 /**
  * Unified motion language for KitaBox micro-interactions.
@@ -35,8 +35,6 @@ object KitaMotion {
         val scaleY: SpringAnimation
     )
 
-    private val pressSpringMap = WeakHashMap<View, PressSprings>()
-
     fun durationScale(context: Context): Float {
         return try {
             Settings.Global.getFloat(
@@ -51,14 +49,23 @@ object KitaMotion {
 
     fun animationsEnabled(context: Context): Boolean = durationScale(context) > 0f
 
+    /**
+     * Scales a base duration for manual coroutine/handler delays.
+     * Do NOT pass this to ObjectAnimator/ValueAnimator/ViewPropertyAnimator, which already
+     * apply Settings.Global.ANIMATOR_DURATION_SCALE internally.
+     */
     fun scaledDuration(context: Context, baseDurationMs: Long): Long {
         val scale = durationScale(context)
         if (scale <= 0f) return 0L
         return (baseDurationMs * scale).toLong().coerceAtLeast(1L)
     }
 
+    private fun getSprings(view: View): PressSprings? {
+        return view.getTag(R.id.kita_press_springs_tag) as? PressSprings
+    }
+
     private fun getOrCreateSprings(view: View): PressSprings {
-        return pressSpringMap[view] ?: PressSprings(
+        return getSprings(view) ?: PressSprings(
             scaleX = SpringAnimation(view, DynamicAnimation.SCALE_X, 1.0f).apply {
                 spring = SpringForce(1.0f).apply {
                     stiffness = PRESS_SPRING_STIFFNESS
@@ -71,7 +78,7 @@ object KitaMotion {
                     dampingRatio = PRESS_SPRING_DAMPING
                 }
             }
-        ).also { pressSpringMap[view] = it }
+        ).also { view.setTag(R.id.kita_press_springs_tag, it) }
     }
 
     /**
@@ -84,6 +91,7 @@ object KitaMotion {
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     if (animationsEnabled(v.context)) {
+                        v.animate().cancel()
                         animateScale(v, pressedScale)
                     }
                 }
@@ -109,7 +117,7 @@ object KitaMotion {
      * Immediately cancels press springs and resets scale (required in RecyclerView.onViewRecycled).
      */
     fun resetPressScale(view: View) {
-        pressSpringMap[view]?.let { springs ->
+        getSprings(view)?.let { springs ->
             springs.scaleX.cancel()
             springs.scaleY.cancel()
         }
@@ -128,7 +136,6 @@ object KitaMotion {
             view.visibility = if (selected) View.VISIBLE else View.INVISIBLE
             return
         }
-        val duration = scaledDuration(view.context, DURATION_SELECTION)
         if (selected) {
             if (view.visibility != View.VISIBLE) {
                 view.alpha = 0.0f
@@ -136,7 +143,7 @@ object KitaMotion {
             }
             view.animate()
                 .alpha(1.0f)
-                .setDuration(duration)
+                .setDuration(DURATION_SELECTION)
                 .setInterpolator(EMPHASIZED_INTERPOLATOR)
                 .withEndAction(null)
                 .start()
@@ -148,7 +155,7 @@ object KitaMotion {
             }
             view.animate()
                 .alpha(0.0f)
-                .setDuration(duration)
+                .setDuration(DURATION_SELECTION)
                 .setInterpolator(EMPHASIZED_INTERPOLATOR)
                 .withEndAction {
                     view.visibility = View.INVISIBLE
