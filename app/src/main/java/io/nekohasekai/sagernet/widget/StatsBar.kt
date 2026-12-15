@@ -5,6 +5,8 @@ import android.annotation.SuppressLint
 import android.content.Context
 import android.text.format.Formatter
 import android.util.AttributeSet
+import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
 import android.view.animation.DecelerateInterpolator
 import android.widget.TextView
@@ -84,12 +86,51 @@ class StatsBar @JvmOverloads constructor(
         }
     }
 
+    @SuppressLint("ClickableViewAccessibility")
     override fun setOnClickListener(l: OnClickListener?) {
         statusText = findViewById(R.id.status)
         ipStatusText = findViewById(R.id.ip_status)
         txText = findViewById(R.id.tx)
         rxText = findViewById(R.id.rx)
-        super.setOnClickListener(l)
+        val content = getChildAt(0)
+        setOnTouchListener { _, event ->
+            val target = content ?: this
+            when (event.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    if (isEnabled && DataStore.serviceState.connected) {
+                        if (KitaMotion.animationsEnabled(context)) {
+                            target.animate().cancel()
+                            target.animate()
+                                .alpha(0.65f)
+                                .setDuration(80L)
+                                .setInterpolator(KitaMotion.EMPHASIZED_INTERPOLATOR)
+                                .start()
+                        } else {
+                            target.alpha = 0.65f
+                        }
+                    }
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (KitaMotion.animationsEnabled(context)) {
+                        target.animate().cancel()
+                        target.animate()
+                            .alpha(1.0f)
+                            .setDuration(KitaMotion.DURATION_FAST)
+                            .setInterpolator(KitaMotion.EMPHASIZED_INTERPOLATOR)
+                            .start()
+                    } else {
+                        target.alpha = 1.0f
+                    }
+                }
+            }
+            false
+        }
+        super.setOnClickListener { v ->
+            if (DataStore.serviceState.connected) {
+                v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            }
+            l?.onClick(v)
+        }
     }
 
     override fun onDetachedFromWindow() {
@@ -103,6 +144,10 @@ class StatsBar @JvmOverloads constructor(
         speedAnimator = null
         if (this::statusText.isInitialized) {
             statusText.animate().cancel()
+        }
+        getChildAt(0)?.let {
+            it.animate().cancel()
+            it.alpha = 1.0f
         }
         super.onDetachedFromWindow()
     }
