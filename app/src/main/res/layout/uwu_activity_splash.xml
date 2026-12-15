@@ -1,69 +1,74 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/splash_root"
-    android:background="?attr/colorSurface"
-    android:fitsSystemWindows="true"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
+    android:background="?attr/colorSurface"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
+        android:id="@+id/splash_center"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
         android:gravity="center"
-        android:layout_gravity="center"
         android:orientation="vertical"
-        android:layout_width="fill_parent"
-        android:layout_height="fill_parent">
+        app:layout_constraintBottom_toTopOf="@+id/splash_owner"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.52">
 
-        <com.neko.shapeimageview.CookieImageView
+        <com.neko.circleimageview.CircleImageView
             android:id="@+id/logo_view"
-            android:layout_width="160.0dip"
-            android:layout_height="160.0dip"
+            android:layout_width="132.0dip"
+            android:layout_height="132.0dip"
             android:src="@drawable/uwu_banner_splash"
-            app:siBorderColor="?attr/colorPrimary"
-            app:siBorderWidth="3.0dip" />
+            app:civ_border_color="?attr/colorPrimary"
+            app:civ_border_width="1.5dip" />
 
         <TextView
-            android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleMedium"
-            android:textSize="24.0sp"
-            android:textColor="?attr/colorOnSurface"
-            android:gravity="center_horizontal"
             android:id="@+id/splash_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10.0dip"
+            android:layout_marginTop="20.0dip"
+            android:gravity="center_horizontal"
+            android:letterSpacing="0.20"
             android:text="@string/app_name"
-            app:layout_constraintEnd_toEndOf="@+id/logo_view"
-            app:layout_constraintStart_toStartOf="@+id/logo_view"
-            app:layout_constraintTop_toBottomOf="@+id/logo_view" />
+            android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleMedium"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="22.0sp" />
 
     </LinearLayout>
 
     <TextView
-        android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
-        android:textSize="14.0sp"
-        android:textColor="?attr/colorOnSurfaceVariant"
-        android:gravity="center_horizontal"
         android:id="@+id/splash_owner"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16.0dip"
-        android:text="@string/uwu_splash_title"
+        android:layout_marginBottom="8.0dip"
+        android:alpha="0.82"
+        android:gravity="center_horizontal"
+        android:letterSpacing="0.12"
+        android:text="@string/uwu_banner_summary"
         android:textAlignment="center"
+        android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
+        android:textColor="?attr/colorOnSurface"
+        android:textSize="14.0sp"
         app:layout_constraintBottom_toTopOf="@+id/splash_version"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 
     <TextView
-        android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
-        android:textSize="14.0sp"
-        android:textColor="?attr/colorOnSurfaceVariant"
         android:id="@+id/splash_version"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="16.0dip"
-        android:text="@string/uwu_splash_summary"
-        android:textAllCaps="true"
+        android:layout_marginBottom="28.0dip"
+        android:alpha="0.58"
+        android:letterSpacing="0.04"
+        android:textAppearance="@style/TextAppearance.M3.Sys.Typescale.TitleSmall"
+        android:textColor="?attr/colorOnSurfaceVariant"
+        android:textSize="12.0sp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
